@@ -263,7 +263,13 @@ function lerNum(id){
   var v = parseFloat(t);
   return isFinite(v) ? v : NaN;
 }
-function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+/* o cálculo lê o número exato digitado na caixa (o controle de deslizar arredondaria cotas com decimal) */
+var BOXES = {lvl:"oLvl", vas:"oVas", inf:"oInf", sup:"oSup", alt:"oAlt", pot:"oPot", spn:"oSpn"};
+function num(id){
+  var b = BOXES[id];
+  if(b){ var t = parseFloat($(b).value); if(isFinite(t)) return t; }
+  var v = parseFloat($(id).value); return isFinite(v) ? v : 0;
+}
 function dens(id,fb){ var v = parseFloat($(id).value); return (isFinite(v)&&v>0) ? v : fb; }
 function br(n,d){
   if(!isFinite(n)) return "—";
