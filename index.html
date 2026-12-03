@@ -228,6 +228,17 @@ var ARR = {
     hintInf:"Só desenho: o trecho que desce do fundo até o flange é cheio de selagem e se cancela no zero. O produto só entra no span.",
     desenho:{lp:"capilar",hp:"direto",camara:false}
   },
+  pernaprod:{
+    nome:"Perna com trecho de produto",
+    sub:"Perna com produto entre o vaso e o pote, capilar nos dois lados",
+    campos:["nivel","vaso","inf","pote","span","dens","med"],
+    dens:["prod","sel"],
+    lblInf:"Trecho de produto, do fundo até o pote",
+    lblAlt:"Altura do transmissor",
+    hintAlt:"Os dois lados têm capilar: mexer na altura do transmissor não altera o zero. Arraste e confira.",
+    hintInf:"Esse trecho é cheio de PRODUTO: soma na distância entre os selos e entra no zero com a densidade do processo. Se for só selagem, use a outra tela.",
+    desenho:{lp:"capilar",hp:"direto",camara:false}
+  },
   interface:{
     nome:"Selo com interface",
     sub:"Capilar na tomada, faixa entre líquido leve e pesado",
@@ -252,7 +263,7 @@ var ARR = {
     iface:true
   }
 };
-var ordem = ["remoto","remoto2","pernaumida","interface2"];
+var ordem = ["remoto","remoto2","pernaumida","pernaprod","interface2"];
 var atual = "remoto";
 
 /* ---------------- pares slider + caixa ---------------- */
@@ -304,6 +315,14 @@ function calc(){
     elev = -sep * dF;
     supr = 0;
   }
+  else if(atual === "pernaprod"){
+    // igual à Perna, mas com um trecho de PRODUTO entre o fundo do vaso e o pote/flange de alta: ele soma na distância entre os selos
+    // (coluna de selagem) e entra no zero com a densidade do processo (supressão)
+    sep  = inf + vaso + pot;
+    elev = -sep * dS;
+    supr = inf * dP;
+    densCol = dS;
+  }
   else if(atual === "pernaumida"){
     sep  = vaso + pot;                      // distância entre as duas tomadas no vaso (fundo até a tomada de baixa); o trecho que desce até o flange/pote é selagem dos dois lados e se cancela
     elev = -sep * dS;                       // tudo entre os dois flanges é líquido de selagem (densidade do selo)
@@ -336,7 +355,7 @@ function calc(){
     if(!(isFinite(v) && v > 0)) erros.push("Densidade " + DNOME[k][1] + " vazia ou zero.");
   });
   if(!(parseFloat($("oSpn").value) > 0)) erros.push("Span vazio ou zero.");
-  if(atual === "remoto" || atual === "pernaumida"){
+  if(atual === "remoto" || atual === "pernaumida" || atual === "pernaprod"){
     if(!(vaso > 0)) erros.push("Altura do vaso vazia ou zero.");
   }
   if(atual === "remoto2"){
@@ -346,7 +365,7 @@ function calc(){
     if(!(dQ > dL)) erros.push("O líquido pesado precisa ser mais denso que o leve.");
   }
   if(!erros.length && atual !== "interface" && atual !== "interface2"){
-    var dist = (atual === "remoto2") ? Math.max(0, sup - inf) : ((atual === "pernaumida") ? vaso + pot : vaso);
+    var dist = (atual === "remoto2") ? Math.max(0, sup - inf) : ((atual === "pernaumida" || atual === "pernaprod") ? vaso + pot : vaso);
     if(spnMM > dist + 0.5) avisos.push("O span (" + br(spnMM,0) + " mm) é maior que a distância entre as tomadas (" + br(dist,0) + " mm). Confira.");
   }
   if(erros.length){ LRV = URV = span = PV = pc = ma = NaN; }
@@ -425,17 +444,17 @@ function svgDraw(r){
   // Geometria VISUAL fixa: mover o transmissor nunca redimensiona nem desloca o vaso.
   // As cotas numéricas continuam vindo do cálculo real; o desenho é didático e permanece estável.
   var i2 = (atual === "interface2");              // interface: vaso maior, sem cursor TX
-  var big = i2 || atual === "remoto" || atual === "remoto2" || atual === "pernaumida";   // vaso grande (alto e proporcional), sem cursor TX
+  var big = i2 || atual === "remoto" || atual === "remoto2" || atual === "pernaumida" || atual === "pernaprod";   // vaso grande (alto e proporcional), sem cursor TX
   var cx = big ? 313 : 270, wv = big ? 250 : 150;
   var xL = cx - wv/2, xR = cx + wv/2;
   var yTopo = big ? 64 : 82, yFundo = big ? 504 : 352, cap = 30;   // interface: vaso sobe e cresce, abrindo espaço embaixo p/ válvulas
   var yHP = big ? 474 : 326, yLP = big ? 94 : 112;                  // bocais laterais padrão
   // No arranjo "Selo direto na alta / capilar na baixa", somente o desenho muda:
   // LP fica na cabeça superior do vaso e HP no fundo inferior. Cálculos permanecem intactos.
-  var capilarVertical = (atual === "pernaumida");
+  var capilarVertical = (atual === "pernaumida" || atual === "pernaprod");
   var yHPvis = capilarVertical ? (yFundo + cap) : yHP;
   var yLPvis = capilarVertical ? (yTopo - cap) : yLP;
-  var xT = (big && atual !== "pernaumida") ? 585 : 505, wT = 58, hT = 34;
+  var xT = (big && atual !== "pernaumida" && atual !== "pernaprod") ? 585 : 505, wT = 58, hT = 34;
   var s = [];
 
   s.push('<defs>'
@@ -593,7 +612,7 @@ function svgDraw(r){
     s.push('<text x="'+(x+8)+'" y="'+((y1+y2)/2+3)+'" fill="'+(cor||'#526873')+'" font-size="9.5" font-family="ui-monospace,Menlo,monospace">'+txt+'</text>');
   }
   cota(xL-72,yFundo,yTopo,(A.lblVaso ? 'h tomadas ' : 'h vaso ')+Math.round(r.vaso)+' mm');
-  if(D.lp==='capilar' && atual !== "pernaumida") cota(xR+118,yHPvis,yLPvis,'entre tomadas '+Math.round(r.sep)+' mm','#2F9BD8');
+  if(D.lp==='capilar' && atual !== "pernaumida" && atual !== "pernaprod") cota(xR+118,yHPvis,yLPvis,'entre tomadas '+Math.round(r.sep)+' mm','#2F9BD8');
   if(!big){
     if(A.altBaixo) cota(xT+70,yHPvis,yT,'TX ↓ '+Math.round(r.alt)+' mm','#FFB020');
     else cota(xT+70,yHPvis,yT,'TX '+Math.round(r.alt)+' mm','#FFB020');
@@ -650,7 +669,7 @@ function render(){
 
   // desenho
   if(atual === "interface2") valvEstado(r);
-  $("svg").setAttribute("viewBox", atual === "interface2" ? "0 0 700 690" : (atual === "remoto2" ? "0 0 700 590" : ((atual === "remoto" || atual === "pernaumida") ? "0 0 700 560" : "0 0 700 460")));
+  $("svg").setAttribute("viewBox", atual === "interface2" ? "0 0 700 690" : (atual === "remoto2" ? "0 0 700 590" : ((atual === "remoto" || atual === "pernaumida" || atual === "pernaprod") ? "0 0 700 560" : "0 0 700 460")));
   $("svg").innerHTML = svgDraw(r);
   syncVisualSliders(r);
 
@@ -731,7 +750,7 @@ function syncVisualSliders(r){
     vLvl.value = Math.max(0, Math.min(lgMax, r.nivel));
   }
   if(vAlt){
-    if(atual === "remoto" || atual === "pernaumida" || atual === "interface" || atual === "interface2"){
+    if(atual === "remoto" || atual === "pernaumida" || atual === "pernaprod" || atual === "interface" || atual === "interface2"){
       vAlt.min = 0;
       vAlt.max = Math.max(1, r.sep);
       if(r.alt < 0){ $("alt").value = 0; $("oAlt").value = 0; }
