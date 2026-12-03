@@ -59,6 +59,7 @@ input[type=range].hideslider{display:none}
 .vert-control.tx{width:34px;right:6px;padding:8px 2px}.vert-control.tx label{display:none}.vert-control.tx strong{font-size:13px}.vert-control.tx .vertical{width:24px}
 .vrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vrow .f{display:flex;flex-direction:column;gap:4px}.vrow .f>span{font-size:10px;color:#7f97a8}.vrow input{width:100%;background:#07131e;border:1px solid var(--line);border-radius:7px;color:#e9f6ff;padding:7px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .dgh{font-size:10px;letter-spacing:.1em;color:#7f97a8;text-transform:uppercase;margin:2px 0 8px}.dgrp{margin-top:14px;padding-top:10px;border-top:1px solid rgba(35,56,75,.7)}.dens{grid-template-columns:1fr!important}.prodpres{margin-top:4px}.prodpres button{padding:5px 8px;font-size:10.5px}
+.alerta{margin:0 0 10px;padding:10px 12px;border-radius:9px;border:1px solid #b3261e;background:#3a1411;color:#ffb4ab;font-size:12.5px;font-weight:700;line-height:1.5}.alerta.aviso{border-color:#b7791f;background:#33260c;color:#ffd58a}.alerta div+div{margin-top:4px}
 .spanunit{display:flex;gap:6px;margin-top:8px}.spanunit button{flex:1;background:#081521;border:1px solid var(--line);color:#9fb5c4;border-radius:7px;padding:7px 6px;font-size:10.5px;cursor:pointer}.spanunit button.on{border-color:var(--blue);color:var(--cyan);background:#0b2940}
 .lgquick{display:flex;gap:5px;margin-bottom:9px}.lgquick button{flex:1;background:#081521;border:1px solid var(--line);color:#9fb5c4;border-radius:7px;padding:7px 4px;font-size:11px;cursor:pointer}.lgquick button:active{border-color:var(--green);color:var(--green)}.lgquick button.on{border-color:var(--green);color:var(--green);background:#0b2a1a;font-weight:700;box-shadow:inset 0 0 0 1px var(--green)}
 </style>
@@ -124,6 +125,7 @@ input[type=range].hideslider{display:none}
 
     <aside class="rightcol">
       <section class="panel"><div class="panel-title">LEITURA DO TRANSMISSOR</div><div class="panel-body">
+        <div class="alerta" id="alerta" role="alert" style="display:none"></div>
         <div class="hud"><div class="hud-top"><div class="pv"><span class="n mono" id="hPV">0</span><span class="u">mmH₂O · PV</span></div><div class="ma"><div class="n mono" id="hMA">4,00</div><div class="u">mA · <span id="hPC">0</span>%</div></div></div><div class="bar" id="hBar"><i style="width:0%"></i></div><div class="hud-bot"><div class="cell"><div class="k">LRV · 0%</div><div class="v mono" id="hLRV">0</div><div class="mm mono" id="hLRVmm"></div></div><div class="cell"><div class="k">URV · 100%</div><div class="v mono" id="hURV">0</div><div class="mm mono" id="hURVmm"></div></div><div class="cell"><div class="k">SPAN</div><div class="v mono" id="hSPN">0</div><div class="mm mono" id="hSPNmm"></div></div></div></div>
       </div></section>
 
@@ -310,10 +312,12 @@ function calc(){
   }
   else if(atual === "interface" || atual === "interface2"){
     inf = 0;
-    sep  = spn;
-    elev = -spn * dF;
-    supr = spn * dL;
     densMedida = dQ - dL;
+    // H = distância entre as duas tomadas (mm). Com a faixa em mmH2O, H = faixa / (pesado - leve); em mm, H = faixa.
+    var Hif = (spanUnit === "mmh2o") ? (densMedida > 0 ? spn / densMedida : 0) : spn;
+    sep  = Hif;
+    elev = -Hif * dF;
+    supr = Hif * dL;
   }
 
   var spnMM = (spanUnit === "mmh2o") ? (densMedida ? spn / densMedida : 0) : spn;
@@ -324,7 +328,30 @@ function calc(){
   var pc   = span !== 0 ? (PV - LRV) / span * 100 : 0;
   var ma   = 4 + 16 * pc / 100;
 
-  return {A:A, vaso:vaso, inf:inf, sup:sup, alt:alt, pot:pot, spn:spn, spnMM:spnMM, nivel:nivel,
+  /* ---- validação: campo vazio/inválido não vira "1" em silêncio ---- */
+  var erros = [], avisos = [];
+  var DNOME = {prod:["dProd","do processo"], fill:["dFill","do capilar"], sel:["dSel","do líquido de selagem"], leve:["dLeve","do líquido leve"], pes:["dPes","do líquido pesado"]};
+  A.dens.forEach(function(k){
+    var v = parseFloat($(DNOME[k][0]).value);
+    if(!(isFinite(v) && v > 0)) erros.push("Densidade " + DNOME[k][1] + " vazia ou zero.");
+  });
+  if(!(parseFloat($("oSpn").value) > 0)) erros.push("Span vazio ou zero.");
+  if(atual === "remoto" || atual === "pernaumida"){
+    if(!(vaso > 0)) erros.push("Altura do vaso vazia ou zero.");
+  }
+  if(atual === "remoto2"){
+    if(!(sup > inf)) erros.push("A tomada de baixa precisa estar mais longe do transmissor que a de alta.");
+  }
+  if(atual === "interface" || atual === "interface2"){
+    if(!(dQ > dL)) erros.push("O líquido pesado precisa ser mais denso que o leve.");
+  }
+  if(!erros.length && atual !== "interface" && atual !== "interface2"){
+    var dist = (atual === "remoto2") ? Math.max(0, sup - inf) : ((atual === "pernaumida") ? vaso + pot : vaso);
+    if(spnMM > dist + 0.5) avisos.push("O span (" + br(spnMM,0) + " mm) é maior que a distância entre as tomadas (" + br(dist,0) + " mm). Confira.");
+  }
+  if(erros.length){ LRV = URV = span = PV = pc = ma = NaN; }
+
+  return {erros:erros, avisos:avisos, A:A, vaso:vaso, inf:inf, sup:sup, alt:alt, pot:pot, spn:spn, spnMM:spnMM, nivel:nivel,
           dP:dP, dF:dF, dS:dS, dL:dL, dQ:dQ,
           elev:elev, supr:supr, sep:sep, densCol:densCol, densMedida:densMedida,
           LRV:LRV, URV:URV, span:span, PV:PV, pc:pc, ma:ma};
@@ -600,6 +627,13 @@ function flange(x, y, dir){
 function render(){
   var r = calc(), A = r.A;
 
+  // avisos vermelhos (erro: some o resultado) e amarelos (confira)
+  var al = $("alerta");
+  var msgs = r.erros.concat(r.avisos);
+  al.innerHTML = msgs.map(function(m){ return "<div>" + esc(m) + "</div>"; }).join("");
+  al.classList.toggle("aviso", r.erros.length === 0);
+  al.style.display = msgs.length ? "" : "none";
+
   // display
   $("hPV").textContent  = br(r.PV, 1);
   $("hLRV").textContent = br(r.LRV, 1);
@@ -636,7 +670,10 @@ function render(){
   mostra("rowPcDif", isFinite(pcEsp) && isFinite(pcT)); $("cPcDif").textContent = sg(pcT - pcEsp, 2) + " %";
   mostra("rowMaDif", isFinite(maEsp) && isFinite(maT)); $("cMaDif").textContent = sg(maT - maEsp, 2) + " mA";
   var ve = $("cEsc"); ve.className = "verdict";
-  if(!temPV){
+  if(r.erros.length){
+    ve.textContent = "Corrija o aviso vermelho acima: sem isso o LRV e o URV não são confiáveis.";
+    ve.className = "verdict bad";
+  } else if(!temPV){
     ve.textContent = "Digite o PV medido no Trex (em mmH₂O) para conferir a escala.";
   } else if(!faixaOk){
     ve.textContent = "Faixa inválida: o URV é igual ao LRV.";
