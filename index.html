@@ -220,10 +220,10 @@ var ARR = {
     sub:"Duas tomadas com flange, capilar nos dois lados",
     campos:["nivel","vaso","inf","pote","span","dens","med"],
     dens:["prod","sel"],
-    lblInf:"Tomada de alta abaixo do fundo",
+    lblInf:"Flange de alta abaixo do fundo",
     lblAlt:"Altura do transmissor",
     hintAlt:"Os dois lados têm capilar: mexer na altura do transmissor não altera o zero. Arraste e confira.",
-    hintInf:"O trecho entre o bocal e o fundo fica sempre cheio de produto: é a supressão.",
+    hintInf:"Só desenho: o trecho que desce do fundo até o flange é cheio de selagem e se cancela no zero. O produto só entra no span.",
     desenho:{lp:"capilar",hp:"direto",camara:false}
   },
   interface:{
@@ -303,9 +303,9 @@ function calc(){
     supr = 0;
   }
   else if(atual === "pernaumida"){
-    sep  = inf + vaso + pot;                // distância entre as duas tomadas (alta abaixo do fundo + vaso + baixa acima do topo)
-    elev = -sep * dS;
-    supr = inf * dP;
+    sep  = vaso + pot;                      // distância entre as duas tomadas no vaso (fundo até a tomada de baixa); o trecho que desce até o flange/pote é selagem dos dois lados e se cancela
+    elev = -sep * dS;                       // tudo entre os dois flanges é líquido de selagem (densidade do selo)
+    supr = 0;                               // o produto só entra no span (vaso x densidade do processo)
     densCol = dS;
   }
   else if(atual === "interface" || atual === "interface2"){
