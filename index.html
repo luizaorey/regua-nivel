@@ -62,13 +62,15 @@ input[type=range].hideslider{display:none}
 .alerta{margin:0 0 10px;padding:10px 12px;border-radius:9px;border:1px solid #b3261e;background:#3a1411;color:#ffb4ab;font-size:12.5px;font-weight:700;line-height:1.5}.alerta.aviso{border-color:#b7791f;background:#33260c;color:#ffd58a}.alerta div+div{margin-top:4px}
 .spanunit{display:flex;gap:6px;margin-top:8px}.spanunit button{flex:1;background:#081521;border:1px solid var(--line);color:#9fb5c4;border-radius:7px;padding:7px 6px;font-size:10.5px;cursor:pointer}.spanunit button.on{border-color:var(--blue);color:var(--cyan);background:#0b2940}
 .lgquick{display:flex;gap:5px;margin-bottom:9px}.lgquick button{flex:1;background:#081521;border:1px solid var(--line);color:#9fb5c4;border-radius:7px;padding:7px 4px;font-size:11px;cursor:pointer}.lgquick button:active{border-color:var(--green);color:var(--green)}.lgquick button.on{border-color:var(--green);color:var(--green);background:#0b2a1a;font-weight:700;box-shadow:inset 0 0 0 1px var(--green)}
+.tagline{display:flex;gap:8px;align-items:center}.tagline .tagbox{flex:1;min-width:0;width:auto}
+.lang{display:flex;gap:4px;flex:0 0 auto}.lang button{background:#081521;border:1px solid var(--line);color:#9fb5c4;border-radius:8px;padding:10px 11px;font-size:12px;font-weight:700;cursor:pointer;min-width:42px}.lang button.on{border-color:var(--blue);color:var(--cyan);background:#0b2940}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand"><div class="logo">⚙</div><div><h1>Régua de Nível</h1><p>Simulador de transmissor DP</p></div></div>
-    <div class="tagline"><input type="text" class="tagbox" id="tagName" value="LT-971016" aria-label="Tag do instrumento" spellcheck="false"></div>
+    <div class="tagline"><input type="text" class="tagbox" id="tagName" value="LT-971016" aria-label="Tag do instrumento" spellcheck="false"><div class="lang" id="langSw" role="group" aria-label="Idioma"><button type="button" data-l="pt" class="on" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div></div>
     <div class="status"><span class="dot"></span><span>SISTEMA OPERACIONAL</span><span class="mono" id="ehead">FMD72</span></div>
   </header>
 
@@ -167,6 +169,321 @@ var store = {
   get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k]||null; } },
   set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
 };
+
+/* ---------------- idiomas ----------------
+   O português é o texto-base (fica no HTML e no código, exatamente como era). EN e ES vêm destas tabelas,
+   indexadas pelo texto em português. Se faltar uma tradução, aparece o português (nunca fica em branco).
+   Idioma só troca TEXTO e o separador decimal: nenhuma fórmula depende dele. */
+var DEC = {pt:",", en:".", es:","};            // separador decimal por idioma
+var DEBUG_I18N = /i18n-debug/.test(location.hash);
+function idiomaInicial(){
+  var s = store.get("lang");
+  if(s === "pt" || s === "en" || s === "es") return s;
+  var n = String(navigator.language || "pt").toLowerCase();
+  return n.indexOf("en") === 0 ? "en" : (n.indexOf("es") === 0 ? "es" : "pt");
+}
+var LANG = idiomaInicial();
+
+var TR = {
+en:{
+"Régua de Nível":"Level Ruler",
+"Simulador de transmissor DP":"DP transmitter simulator",
+"Tag do instrumento":"Instrument tag",
+"Idioma":"Language",
+"SISTEMA OPERACIONAL":"SYSTEM OPERATIONAL",
+"CONFIGURAÇÃO DO VASO":"VESSEL SETUP",
+"Altura útil do vaso":"Usable vessel height",
+"Span · 0 a 100%":"Span · 0 to 100%",
+"mm · físico":"mm · physical",
+"mmH₂O · da folha de dados":"mmH₂O · from the data sheet",
+"LG · nível de produto (0–100%)":"LG · product level (0–100%)",
+"GEOMETRIA / TRANSMISSOR":"GEOMETRY / TRANSMITTER",
+"Tomada inferior":"Lower tap",
+"Tomada superior":"Upper tap",
+"Altura do transmissor":"Transmitter height",
+"Tomada de baixa acima do topo":"Low-side tap above the top",
+"Os bocais costumam ser simétricos — sobem e descem junto.":"Nozzles are usually symmetrical — they move up and down together.",
+"VÁLVULAS · SIMULAÇÃO":"VALVES · SIMULATION",
+"Válvula da água (dreno)":"Water valve (drain)",
+"Abre em (% da interface)":"Opens at (% of interface)",
+"Fecha em (%)":"Closes at (%)",
+"Válvula do produto":"Product valve",
+"Abre em (%)":"Opens at (%)",
+"Abre em maior que Fecha em: a válvula abre quando a interface sobe até o \"Abre em\" e fecha quando desce até o \"Fecha em\". Abre em menor que Fecha em: o contrário. Os valores iniciais são só exemplo, ajuste aos da unidade.":"Opens at greater than Closes at: the valve opens when the interface rises to the \"Opens at\" value and closes when it falls to the \"Closes at\" value. Opens at less than Closes at: the opposite. The initial values are only an example; adjust them to your unit's.",
+"Simulação":"Simulation",
+"Entrada de água (%/s)":"Water inflow (%/s)",
+"Vazão do dreno aberto (%/s)":"Open drain flow (%/s)",
+"▶ Simular":"▶ Simulate",
+"⏸ Parar":"⏸ Stop",
+"DENSIDADES":"DENSITIES",
+"Produtos do processo":"Process products",
+"Densidade do processo":"Process density",
+"Densidade do líq. de selagem":"Seal liquid density",
+"Densidade do líquido leve":"Light liquid density",
+"Densidade do líquido pesado":"Heavy liquid density",
+"Fluido do capilar":"Capillary fluid",
+"Densidade do capilar":"Capillary density",
+"0,8256":"0.8256",
+"Syltherm 0,85":"Syltherm 0.85",
+"Silicone 0,934":"Silicone 0.934",
+"Água-glicol 1,004":"Water-glycol 1.004",
+"Água":"Water",
+"Óleo":"Oil",
+"VASO / INSTALAÇÃO":"VESSEL / INSTALLATION",
+"Nível atual":"Current level",
+"Nível":"Level",
+"Nível de produto":"Product level",
+"Desenho do arranjo de medição":"Measurement arrangement drawing",
+"Transmissor":"Transmitter",
+"A posição do transmissor participa do cálculo conforme o arranjo selecionado.":"The transmitter position takes part in the calculation depending on the selected arrangement.",
+"LEITURA DO TRANSMISSOR":"TRANSMITTER READING",
+"CONFERÊNCIA DE CAMPO":"FIELD CHECK",
+"ΔP medido no Trex (PV)":"ΔP measured on the Trex (PV)",
+"PV lido":"PV read",
+"Trocar sinal":"Change sign",
+"Vaso em operação: grave o LRV e o URV do app no Trex e compare o que o LT indica com o nível do LG em campo. Digite o PV em mmH₂O. Se o teclado não tem o menos, use o botão ±.":"Vessel in operation: write the app's LRV and URV into the Trex and compare what the LT shows with the LG level in the field. Enter the PV in mmH₂O. If the keyboard has no minus sign, use the ± button.",
+"Nível indicado no Trex (%)":"Level shown on the Trex (%)",
+"opcional":"optional",
+"% do Trex":"Trex %",
+"Corrente indicada no Trex (mA)":"Current shown on the Trex (mA)",
+"mA do Trex":"Trex mA",
+"Nível visual estimado no LG (%)":"Visual level estimated on the LG (%)",
+"0 a 100":"0 to 100",
+"Estime o nível entre as mesmas alturas de 0% e 100% usadas pelo LT.":"Estimate the level between the same 0% and 100% heights used by the LT.",
+"Escala do LT":"LT scale",
+"Faixa usada (a gravada no Trex)":"Range in use (the one written to the Trex)",
+"% esperado para esse PV":"Expected % for this PV",
+"mA esperado (saída linear)":"Expected mA (linear output)",
+"% do Trex menos esperado":"Trex % minus expected",
+"mA do Trex menos esperado":"Trex mA minus expected",
+"Comparação com o LG":"Comparison with the LG",
+"PV esperada pelo LG":"PV expected from the LG",
+"PV medida menos esperada pelo LG":"Measured PV minus PV expected from the LG",
+"% do LT menos % do LG":"LT % minus LG %",
+"ARQUIVO LOCAL":"LOCAL FILE",
+"Salvar este vaso":"Save this vessel",
+"Novo":"New",
+"Os valores ficam salvos neste aparelho. A leitura de campo prevalece sobre o cálculo; a ferramenta serve para conferir a coerência física.":"Values are stored on this device. The field reading takes precedence over the calculation; the tool is for checking physical consistency.",
+"ARRANJOS DISPONÍVEIS":"AVAILABLE ARRANGEMENTS",
+"Clique para mudar o tipo de instalação e a lógica do cálculo":"Click to change the installation type and the calculation logic",
+"Nenhum vaso salvo ainda":"No vessel saved yet",
+"Remover":"Remove",
+"Remover {0} da lista?":"Remove {0} from the list?",
+"Dê um nome à tag antes de salvar":"Give the tag a name before saving",
+"{0} atualizado":"{0} updated",
+"{0} salvo":"{0} saved",
+"LG em {0}%  ·  {1} mm":"LG at {0}%  ·  {1} mm",
+"Régua de nível":"Level ruler",
+/* arranjos */
+"Dois selos remotos":"Two remote seals",
+"Capilar nos dois lados":"Capillary on both sides",
+"Altura entre as tomadas":"Height between taps",
+"Os dois capilares sobem juntos: mexer na altura não altera o zero. Arraste e confira.":"Both capillaries rise together: changing the height does not change the zero. Drag and check.",
+"Dois selos com supressão":"Two seals with suppression",
+"Transmissor abaixo das tomadas":"Transmitter below the taps",
+"Tomada de alta até o transmissor":"High-side tap to the transmitter",
+"Tomada de baixa até o transmissor":"Low-side tap to the transmitter",
+"Distância medida da tomada de alta até o transmissor. A altura entre as tomadas é a diferença entre as duas.":"Distance measured from the high-side tap to the transmitter. The height between the taps is the difference between the two.",
+"Transmissor abaixo das tomadas: informe a distância de cada tomada até ele.":"Transmitter below the taps: enter the distance from each tap to it.",
+"Perna com supressão e elevação":"Leg with suppression and elevation",
+"Duas tomadas com flange, capilar nos dois lados":"Two flanged taps, capillary on both sides",
+"Flange de alta abaixo do fundo":"High-side flange below the bottom",
+"Os dois lados têm capilar: mexer na altura do transmissor não altera o zero. Arraste e confira.":"Both sides have a capillary: changing the transmitter height does not change the zero. Drag and check.",
+"Só desenho: o trecho que desce do fundo até o flange é cheio de selagem e se cancela no zero. O produto só entra no span.":"Drawing only: the stretch running from the bottom down to the flange is seal-filled and cancels out in the zero. The product only enters the span.",
+"Perna com trecho de produto":"Leg with product stretch",
+"Perna com produto entre o vaso e o pote, capilar nos dois lados":"Leg with product between the vessel and the pot, capillary on both sides",
+"Trecho de produto, do fundo até o pote":"Product stretch, from the bottom to the pot",
+"Esse trecho é cheio de PRODUTO: soma na distância entre os selos e entra no zero com a densidade do processo. Se for só selagem, use a outra tela.":"This stretch is filled with PRODUCT: it adds to the distance between the seals and enters the zero with the process density. If it is seal fluid only, use the other screen.",
+"Interface · duas tomadas":"Interface · two taps",
+"Selo capilar nas duas tomadas":"Capillary seal on both taps",
+"Faixa medida · 0 a 100%":"Measured range · 0 to 100%",
+"É capilar nas duas tomadas: a altura do transmissor não altera o zero.":"Capillary on both taps: the transmitter height does not change the zero.",
+"Dois selos remotos: mover o corpo do transmissor entre as tomadas altera o desenho, mas não altera a PV; as colunas do mesmo fluido de enchimento se compensam no ΔP.":"Two remote seals: moving the transmitter body between the taps changes the drawing but not the PV; the columns of the same fill fluid cancel out in the ΔP.",
+/* desenho */
+"ALTA":"HIGH","BAIXA":"LOW","TRANSMISSOR":"TRANSMITTER","POTE":"POT",
+"h tomadas":"h taps","h vaso":"h vessel","entre tomadas":"between taps",
+"V-ÁGUA":"V-WATER","V-PRODUTO":"V-PRODUCT","ABERTA":"OPEN","FECHADA":"CLOSED",
+"abre":"opens","fecha":"closes","ÁGUA":"WATER","PRODUTO":"PRODUCT",
+/* avisos e resultados */
+"Densidade do processo vazia ou zero.":"Process density is empty or zero.",
+"Densidade do capilar vazia ou zero.":"Capillary density is empty or zero.",
+"Densidade do líquido de selagem vazia ou zero.":"Seal liquid density is empty or zero.",
+"Densidade do líquido leve vazia ou zero.":"Light liquid density is empty or zero.",
+"Densidade do líquido pesado vazia ou zero.":"Heavy liquid density is empty or zero.",
+"Span vazio ou zero.":"Span is empty or zero.",
+"Altura do vaso vazia ou zero.":"Vessel height is empty or zero.",
+"A tomada de baixa precisa estar mais longe do transmissor que a de alta.":"The low-side tap must be farther from the transmitter than the high-side tap.",
+"O líquido pesado precisa ser mais denso que o leve.":"The heavy liquid must be denser than the light one.",
+"O span ({0} mm) é maior que a distância entre as tomadas ({1} mm). Confira.":"The span ({0} mm) is greater than the distance between the taps ({1} mm). Please check.",
+"Corrija o aviso vermelho acima: sem isso o LRV e o URV não são confiáveis.":"Fix the red warning above: without it the LRV and URV are not reliable.",
+"Digite o PV medido no Trex (em mmH₂O) para conferir a escala.":"Enter the PV measured on the Trex (in mmH₂O) to check the scale.",
+"Faixa inválida: o URV é igual ao LRV.":"Invalid range: the URV equals the LRV.",
+"PV fora da faixa configurada. A corrente real depende dos limites de saída do transmissor, e o mA acima é só a conta linear.":"PV outside the configured range. The actual current depends on the transmitter's output limits, and the mA above is just the linear calculation.",
+"PV dentro da faixa configurada.":"PV within the configured range.",
+"Nível físico não conferido. Informe o nível visual do LG para comparar.":"Physical level not checked. Enter the visual level from the LG to compare.",
+"Digite o nível visual do LG entre 0 e 100.":"Enter the visual level on the LG between 0 and 100.",
+"Informe o PV medido no Trex para comparar com o LG.":"Enter the PV measured on the Trex to compare with the LG.",
+"pontos":"points",
+"LT e LG indicam o mesmo nível.":"LT and LG show the same level.",
+"LT indica {0} pontos percentuais acima do LG.":"LT shows {0} percentage points above the LG.",
+"LT indica {0} pontos percentuais abaixo do LG.":"LT shows {0} percentage points below the LG.",
+"Desvio estimado em relação ao LG (leitura visual).":"Estimated deviation from the LG (visual reading)."
+},
+es:{
+"Régua de Nível":"Regla de Nivel",
+"Simulador de transmissor DP":"Simulador de transmisor DP",
+"Tag do instrumento":"Tag del instrumento",
+"Idioma":"Idioma",
+"SISTEMA OPERACIONAL":"SISTEMA OPERATIVO",
+"CONFIGURAÇÃO DO VASO":"CONFIGURACIÓN DEL RECIPIENTE",
+"Altura útil do vaso":"Altura útil del recipiente",
+"Span · 0 a 100%":"Span · 0 a 100%",
+"mm · físico":"mm · físico",
+"mmH₂O · da folha de dados":"mmH₂O · de la hoja de datos",
+"LG · nível de produto (0–100%)":"LG · nivel de producto (0–100%)",
+"GEOMETRIA / TRANSMISSOR":"GEOMETRÍA / TRANSMISOR",
+"Tomada inferior":"Toma inferior",
+"Tomada superior":"Toma superior",
+"Altura do transmissor":"Altura del transmisor",
+"Tomada de baixa acima do topo":"Toma de baja por encima del tope",
+"Os bocais costumam ser simétricos — sobem e descem junto.":"Las boquillas suelen ser simétricas: suben y bajan juntas.",
+"VÁLVULAS · SIMULAÇÃO":"VÁLVULAS · SIMULACIÓN",
+"Válvula da água (dreno)":"Válvula de agua (drenaje)",
+"Abre em (% da interface)":"Abre en (% de la interfaz)",
+"Fecha em (%)":"Cierra en (%)",
+"Válvula do produto":"Válvula del producto",
+"Abre em (%)":"Abre en (%)",
+"Abre em maior que Fecha em: a válvula abre quando a interface sobe até o \"Abre em\" e fecha quando desce até o \"Fecha em\". Abre em menor que Fecha em: o contrário. Os valores iniciais são só exemplo, ajuste aos da unidade.":"Abre en mayor que Cierra en: la válvula abre cuando la interfaz sube hasta el valor de \"Abre en\" y cierra cuando baja hasta el de \"Cierra en\". Abre en menor que Cierra en: lo contrario. Los valores iniciales son solo un ejemplo; ajústelos a los de su unidad.",
+"Simulação":"Simulación",
+"Entrada de água (%/s)":"Entrada de agua (%/s)",
+"Vazão do dreno aberto (%/s)":"Caudal del drenaje abierto (%/s)",
+"▶ Simular":"▶ Simular",
+"⏸ Parar":"⏸ Detener",
+"DENSIDADES":"DENSIDADES",
+"Produtos do processo":"Productos del proceso",
+"Densidade do processo":"Densidad del proceso",
+"Densidade do líq. de selagem":"Densidad del líq. de sello",
+"Densidade do líquido leve":"Densidad del líquido ligero",
+"Densidade do líquido pesado":"Densidad del líquido pesado",
+"Fluido do capilar":"Fluido del capilar",
+"Densidade do capilar":"Densidad del capilar",
+"Silicone 0,934":"Silicona 0,934",
+"Água-glicol 1,004":"Agua-glicol 1,004",
+"Água":"Agua",
+"Óleo":"Aceite",
+"VASO / INSTALAÇÃO":"RECIPIENTE / INSTALACIÓN",
+"Nível atual":"Nivel actual",
+"Nível":"Nivel",
+"Nível de produto":"Nivel de producto",
+"Desenho do arranjo de medição":"Dibujo del arreglo de medición",
+"Transmissor":"Transmisor",
+"A posição do transmissor participa do cálculo conforme o arranjo selecionado.":"La posición del transmisor participa en el cálculo según el arreglo seleccionado.",
+"LEITURA DO TRANSMISSOR":"LECTURA DEL TRANSMISOR",
+"CONFERÊNCIA DE CAMPO":"VERIFICACIÓN EN CAMPO",
+"ΔP medido no Trex (PV)":"ΔP medido en el Trex (PV)",
+"PV lido":"PV leído",
+"Trocar sinal":"Cambiar signo",
+"Vaso em operação: grave o LRV e o URV do app no Trex e compare o que o LT indica com o nível do LG em campo. Digite o PV em mmH₂O. Se o teclado não tem o menos, use o botão ±.":"Recipiente en operación: grabe el LRV y el URV de la app en el Trex y compare lo que indica el LT con el nivel del LG en campo. Ingrese el PV en mmH₂O. Si el teclado no tiene el signo menos, use el botón ±.",
+"Nível indicado no Trex (%)":"Nivel indicado en el Trex (%)",
+"opcional":"opcional",
+"% do Trex":"% del Trex",
+"Corrente indicada no Trex (mA)":"Corriente indicada en el Trex (mA)",
+"mA do Trex":"mA del Trex",
+"Nível visual estimado no LG (%)":"Nivel visual estimado en el LG (%)",
+"Estime o nível entre as mesmas alturas de 0% e 100% usadas pelo LT.":"Estime el nivel entre las mismas alturas de 0% y 100% usadas por el LT.",
+"Escala do LT":"Escala del LT",
+"Faixa usada (a gravada no Trex)":"Rango usado (el grabado en el Trex)",
+"% esperado para esse PV":"% esperado para este PV",
+"mA esperado (saída linear)":"mA esperado (salida lineal)",
+"% do Trex menos esperado":"% del Trex menos esperado",
+"mA do Trex menos esperado":"mA del Trex menos esperado",
+"Comparação com o LG":"Comparación con el LG",
+"PV esperada pelo LG":"PV esperado según el LG",
+"PV medida menos esperada pelo LG":"PV medido menos el esperado según el LG",
+"% do LT menos % do LG":"% del LT menos % del LG",
+"ARQUIVO LOCAL":"ARCHIVO LOCAL",
+"Salvar este vaso":"Guardar este recipiente",
+"Novo":"Nuevo",
+"Os valores ficam salvos neste aparelho. A leitura de campo prevalece sobre o cálculo; a ferramenta serve para conferir a coerência física.":"Los valores se guardan en este dispositivo. La lectura de campo prevalece sobre el cálculo; la herramienta sirve para verificar la coherencia física.",
+"ARRANJOS DISPONÍVEIS":"ARREGLOS DISPONIBLES",
+"Clique para mudar o tipo de instalação e a lógica do cálculo":"Haga clic para cambiar el tipo de instalación y la lógica del cálculo",
+"Nenhum vaso salvo ainda":"Ningún recipiente guardado aún",
+"Remover":"Eliminar",
+"Remover {0} da lista?":"¿Eliminar {0} de la lista?",
+"Dê um nome à tag antes de salvar":"Dé un nombre a la tag antes de guardar",
+"{0} atualizado":"{0} actualizado",
+"{0} salvo":"{0} guardado",
+"LG em {0}%  ·  {1} mm":"LG en {0}%  ·  {1} mm",
+"Régua de nível":"Regla de nivel",
+/* arranjos */
+"Dois selos remotos":"Dos sellos remotos",
+"Capilar nos dois lados":"Capilar en ambos lados",
+"Altura entre as tomadas":"Altura entre tomas",
+"Os dois capilares sobem juntos: mexer na altura não altera o zero. Arraste e confira.":"Los dos capilares suben juntos: cambiar la altura no altera el cero. Arrastre y verifique.",
+"Dois selos com supressão":"Dos sellos con supresión",
+"Transmissor abaixo das tomadas":"Transmisor debajo de las tomas",
+"Tomada de alta até o transmissor":"Toma de alta hasta el transmisor",
+"Tomada de baixa até o transmissor":"Toma de baja hasta el transmisor",
+"Distância medida da tomada de alta até o transmissor. A altura entre as tomadas é a diferença entre as duas.":"Distancia medida desde la toma de alta hasta el transmisor. La altura entre las tomas es la diferencia entre ambas.",
+"Transmissor abaixo das tomadas: informe a distância de cada tomada até ele.":"Transmisor debajo de las tomas: indique la distancia de cada toma hasta él.",
+"Perna com supressão e elevação":"Pierna con supresión y elevación",
+"Duas tomadas com flange, capilar nos dois lados":"Dos tomas con brida, capilar en ambos lados",
+"Flange de alta abaixo do fundo":"Brida de alta debajo del fondo",
+"Os dois lados têm capilar: mexer na altura do transmissor não altera o zero. Arraste e confira.":"Ambos lados tienen capilar: cambiar la altura del transmisor no altera el cero. Arrastre y verifique.",
+"Só desenho: o trecho que desce do fundo até o flange é cheio de selagem e se cancela no zero. O produto só entra no span.":"Solo dibujo: el tramo que baja desde el fondo hasta la brida está lleno de líquido de sello y se cancela en el cero. El producto solo entra en el span.",
+"Perna com trecho de produto":"Pierna con tramo de producto",
+"Perna com produto entre o vaso e o pote, capilar nos dois lados":"Pierna con producto entre el recipiente y el pote, capilar en ambos lados",
+"Trecho de produto, do fundo até o pote":"Tramo de producto, del fondo hasta el pote",
+"Esse trecho é cheio de PRODUTO: soma na distância entre os selos e entra no zero com a densidade do processo. Se for só selagem, use a outra tela.":"Este tramo está lleno de PRODUCTO: se suma a la distancia entre los sellos y entra en el cero con la densidad del proceso. Si es solo líquido de sello, use la otra pantalla.",
+"Interface · duas tomadas":"Interfaz · dos tomas",
+"Selo capilar nas duas tomadas":"Sello capilar en ambas tomas",
+"Faixa medida · 0 a 100%":"Rango medido · 0 a 100%",
+"É capilar nas duas tomadas: a altura do transmissor não altera o zero.":"Es capilar en ambas tomas: la altura del transmisor no altera el cero.",
+"Dois selos remotos: mover o corpo do transmissor entre as tomadas altera o desenho, mas não altera a PV; as colunas do mesmo fluido de enchimento se compensam no ΔP.":"Dos sellos remotos: mover el cuerpo del transmisor entre las tomas cambia el dibujo, pero no cambia el PV; las columnas del mismo fluido de llenado se compensan en el ΔP.",
+/* desenho */
+"ALTA":"ALTA","BAIXA":"BAJA","TRANSMISSOR":"TRANSMISOR","POTE":"POTE",
+"h tomadas":"h tomas","h vaso":"h recipiente","entre tomadas":"entre tomas",
+"V-ÁGUA":"V-AGUA","V-PRODUTO":"V-PRODUCTO","ABERTA":"ABIERTA","FECHADA":"CERRADA",
+"abre":"abre","fecha":"cierra","ÁGUA":"AGUA","PRODUTO":"PRODUCTO",
+/* avisos e resultados */
+"Densidade do processo vazia ou zero.":"Densidad del proceso vacía o cero.",
+"Densidade do capilar vazia ou zero.":"Densidad del capilar vacía o cero.",
+"Densidade do líquido de selagem vazia ou zero.":"Densidad del líquido de sello vacía o cero.",
+"Densidade do líquido leve vazia ou zero.":"Densidad del líquido ligero vacía o cero.",
+"Densidade do líquido pesado vazia ou zero.":"Densidad del líquido pesado vacía o cero.",
+"Span vazio ou zero.":"Span vacío o cero.",
+"Altura do vaso vazia ou zero.":"Altura del recipiente vacía o cero.",
+"A tomada de baixa precisa estar mais longe do transmissor que a de alta.":"La toma de baja debe estar más lejos del transmisor que la de alta.",
+"O líquido pesado precisa ser mais denso que o leve.":"El líquido pesado debe ser más denso que el ligero.",
+"O span ({0} mm) é maior que a distância entre as tomadas ({1} mm). Confira.":"El span ({0} mm) es mayor que la distancia entre las tomas ({1} mm). Verifique.",
+"Corrija o aviso vermelho acima: sem isso o LRV e o URV não são confiáveis.":"Corrija la advertencia roja de arriba: sin eso el LRV y el URV no son confiables.",
+"Digite o PV medido no Trex (em mmH₂O) para conferir a escala.":"Ingrese el PV medido en el Trex (en mmH₂O) para verificar la escala.",
+"Faixa inválida: o URV é igual ao LRV.":"Rango inválido: el URV es igual al LRV.",
+"PV fora da faixa configurada. A corrente real depende dos limites de saída do transmissor, e o mA acima é só a conta linear.":"PV fuera del rango configurado. La corriente real depende de los límites de salida del transmisor, y el mA de arriba es solo el cálculo lineal.",
+"PV dentro da faixa configurada.":"PV dentro del rango configurado.",
+"Nível físico não conferido. Informe o nível visual do LG para comparar.":"Nivel físico no verificado. Ingrese el nivel visual del LG para comparar.",
+"Digite o nível visual do LG entre 0 e 100.":"Ingrese el nivel visual del LG entre 0 y 100.",
+"Informe o PV medido no Trex para comparar com o LG.":"Ingrese el PV medido en el Trex para comparar con el LG.",
+"pontos":"puntos",
+"LT e LG indicam o mesmo nível.":"LT y LG indican el mismo nivel.",
+"LT indica {0} pontos percentuais acima do LG.":"LT indica {0} puntos porcentuales por encima del LG.",
+"LT indica {0} pontos percentuais abaixo do LG.":"LT indica {0} puntos porcentuales por debajo del LG.",
+"Desvio estimado em relação ao LG (leitura visual).":"Desviación estimada respecto al LG (lectura visual)."
+}
+};
+/* T: texto no idioma atual (português = o próprio texto). TF: o mesmo, preenchendo {0}, {1}... */
+function T(s){
+  if(LANG === "pt" || !s) return s;
+  var m = TR[LANG];
+  if(m && m[s] !== undefined) return m[s];
+  if(DEBUG_I18N) (window.__trMiss = window.__trMiss || {})[s] = 1;
+  return s;
+}
+function TF(s, a){
+  var t = T(s);
+  (a || []).forEach(function(v, i){ t = t.split("{" + i + "}").join(v); });
+  return t;
+}
 
 /* ---------------- arranjos ---------------- */
 var ARR = {
@@ -286,7 +603,7 @@ function num(id){
 function dens(id,fb){ var v = parseFloat($(id).value); return (isFinite(v)&&v>0) ? v : fb; }
 function br(n,d){
   if(!isFinite(n)) return "—";
-  return n.toFixed(d).replace(".",",").replace("-","\u2212");
+  return n.toFixed(d).replace(".",DEC[LANG]).replace("-","\u2212");
 }
 
 /* ---------------- cálculo ---------------- */
@@ -349,24 +666,24 @@ function calc(){
 
   /* ---- validação: campo vazio/inválido não vira "1" em silêncio ---- */
   var erros = [], avisos = [];
-  var DNOME = {prod:["dProd","do processo"], fill:["dFill","do capilar"], sel:["dSel","do líquido de selagem"], leve:["dLeve","do líquido leve"], pes:["dPes","do líquido pesado"]};
+  var DNOME = {prod:["dProd","Densidade do processo vazia ou zero."], fill:["dFill","Densidade do capilar vazia ou zero."], sel:["dSel","Densidade do líquido de selagem vazia ou zero."], leve:["dLeve","Densidade do líquido leve vazia ou zero."], pes:["dPes","Densidade do líquido pesado vazia ou zero."]};
   A.dens.forEach(function(k){
     var v = parseFloat($(DNOME[k][0]).value);
-    if(!(isFinite(v) && v > 0)) erros.push("Densidade " + DNOME[k][1] + " vazia ou zero.");
+    if(!(isFinite(v) && v > 0)) erros.push(T(DNOME[k][1]));
   });
-  if(!(parseFloat($("oSpn").value) > 0)) erros.push("Span vazio ou zero.");
+  if(!(parseFloat($("oSpn").value) > 0)) erros.push(T("Span vazio ou zero."));
   if(atual === "remoto" || atual === "pernaumida" || atual === "pernaprod"){
-    if(!(vaso > 0)) erros.push("Altura do vaso vazia ou zero.");
+    if(!(vaso > 0)) erros.push(T("Altura do vaso vazia ou zero."));
   }
   if(atual === "remoto2"){
-    if(!(sup > inf)) erros.push("A tomada de baixa precisa estar mais longe do transmissor que a de alta.");
+    if(!(sup > inf)) erros.push(T("A tomada de baixa precisa estar mais longe do transmissor que a de alta."));
   }
   if(atual === "interface" || atual === "interface2"){
-    if(!(dQ > dL)) erros.push("O líquido pesado precisa ser mais denso que o leve.");
+    if(!(dQ > dL)) erros.push(T("O líquido pesado precisa ser mais denso que o leve."));
   }
   if(!erros.length && atual !== "interface" && atual !== "interface2"){
     var dist = (atual === "remoto2") ? Math.max(0, sup - inf) : ((atual === "pernaumida" || atual === "pernaprod") ? vaso + pot : vaso);
-    if(spnMM > dist + 0.5) avisos.push("O span (" + br(spnMM,0) + " mm) é maior que a distância entre as tomadas (" + br(dist,0) + " mm). Confira.");
+    if(spnMM > dist + 0.5) avisos.push(TF("O span ({0} mm) é maior que a distância entre as tomadas ({1} mm). Confira.", [br(spnMM,0), br(dist,0)]));
   }
   if(erros.length){ LRV = URV = span = PV = pc = ma = NaN; }
 
@@ -429,12 +746,12 @@ function simPasso(){
   render();
 }
 function simAlterna(){
-  if(simTimer){ clearInterval(simTimer); simTimer = null; $("btnSim").textContent = "▶ Simular"; return; }
+  if(simTimer){ clearInterval(simTimer); simTimer = null; $("btnSim").textContent = T("▶ Simular"); return; }
   var r = calc(), lg = getLGRange(r);
   simPct = lg ? r.nivel / lg * 100 : 0; simUltimo = null;
   sobeParaVaso();   // ao iniciar a simulação, sobe direto para o desenho do vaso
   simTimer = setInterval(simPasso, 100);
-  $("btnSim").textContent = "⏸ Parar";
+  $("btnSim").textContent = T("⏸ Parar");
 }
 
 /* ---------------- desenho ---------------- */
@@ -539,15 +856,15 @@ function svgDraw(r){
     var xNV = cx;
     s.push('<rect x="'+(xNV-7)+'" y="'+(yLPvis-20)+'" width="14" height="20" rx="3" fill="#687983" stroke="#334953"/>');
     s.push('<rect x="'+(xNV-12)+'" y="'+(yLPvis-25)+'" width="24" height="7" rx="2" fill="#95a4ab" stroke="#334953"/>');
-    s.push('<text x="'+(xNV+20)+'" y="'+(yLPvis-13)+'" fill="#2F9BD8" font-size="11" font-weight="700" font-family="ui-monospace,Menlo,monospace">LP · BAIXA</text>');
+    s.push('<text x="'+(xNV+20)+'" y="'+(yLPvis-13)+'" fill="#2F9BD8" font-size="11" font-weight="700" font-family="ui-monospace,Menlo,monospace">LP · '+T('BAIXA')+'</text>');
 
     // Tomada HP vertical no fundo do vaso
     s.push('<rect x="'+(xNV-7)+'" y="'+yHPvis+'" width="14" height="20" rx="3" fill="#687983" stroke="#334953"/>');
     s.push('<rect x="'+(xNV-12)+'" y="'+(yHPvis+18)+'" width="24" height="7" rx="2" fill="#95a4ab" stroke="#334953"/>');
-    s.push('<text x="'+(xNV+20)+'" y="'+(yHPvis+16)+'" fill="#ef5a4f" font-size="11" font-weight="700" font-family="ui-monospace,Menlo,monospace">HP · ALTA</text>');
+    s.push('<text x="'+(xNV+20)+'" y="'+(yHPvis+16)+'" fill="#ef5a4f" font-size="11" font-weight="700" font-family="ui-monospace,Menlo,monospace">HP · '+T('ALTA')+'</text>');
   } else {
-    nozzle(yHP,'#ef5a4f','HP · ALTA');
-    if(D.lp !== 'aberto') nozzle(yLP,'#2F9BD8','LP · BAIXA');
+    nozzle(yHP,'#ef5a4f','HP · '+T('ALTA'));
+    if(D.lp !== 'aberto') nozzle(yLP,'#2F9BD8','LP · '+T('BAIXA'));
   }
 
   // câmara externa, sem alterar o tamanho do vaso
@@ -576,7 +893,7 @@ function svgDraw(r){
   s.push('<rect x="'+(xT-wT/2)+'" y="'+(yT-hT/2)+'" width="'+wT+'" height="'+hT+'" rx="7" fill="#15506d" stroke="#2F9BD8" stroke-width="1.8"/>');
   s.push('<circle cx="'+xT+'" cy="'+yT+'" r="11" fill="#0b2634" stroke="#7CC4E8" stroke-width="1.5"/>');
   s.push('<circle cx="'+xT+'" cy="'+yT+'" r="5" fill="none" stroke="#7CC4E8" stroke-width="1.2"/>');
-  s.push('<text x="'+xT+'" y="'+(yT+hT/2+15)+'" fill="#314b59" font-size="9.5" text-anchor="middle" letter-spacing="1.2" font-family="ui-monospace,Menlo,monospace">TRANSMISSOR</text>');
+  s.push('<text x="'+xT+'" y="'+(yT+hT/2+15)+'" fill="#314b59" font-size="9.5" text-anchor="middle" letter-spacing="1.2" font-family="ui-monospace,Menlo,monospace">'+T('TRANSMISSOR')+'</text>');
 
   // conexões conforme arranjo
   if(capilarVertical){
@@ -602,7 +919,7 @@ function svgDraw(r){
     s.push('<rect x="'+(xp-18)+'" y="'+(yp-16)+'" width="36" height="34" rx="6" fill="#0A1216" stroke="#526873" stroke-width="1.7"/>');
     s.push('<rect x="'+(xp-15)+'" y="'+yp+'" width="30" height="15" rx="4" fill="#2F9BD8" opacity=".30"/>');
     s.push('<path d="M'+xp+','+(yp+18)+' L'+xp+','+(yT-9)+' L'+(xT-wT/2)+','+(yT-9)+'" fill="none" stroke="#2F9BD8" stroke-width="3"/>');
-    s.push('<text x="'+xp+'" y="'+(yp-24)+'" text-anchor="middle" fill="#526873" font-size="9" font-family="ui-monospace,Menlo,monospace">POTE</text>');
+    s.push('<text x="'+xp+'" y="'+(yp-24)+'" text-anchor="middle" fill="#526873" font-size="9" font-family="ui-monospace,Menlo,monospace">'+T('POTE')+'</text>');
     }
   }
 
@@ -612,8 +929,8 @@ function svgDraw(r){
     s.push('<line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+y2+'" stroke="'+(cor||'#718E97')+'" stroke-width="1" marker-start="url(#a2)" marker-end="url(#a1)"/>');
     s.push('<text x="'+(x+8)+'" y="'+((y1+y2)/2+3)+'" fill="'+(cor||'#526873')+'" font-size="9.5" font-family="ui-monospace,Menlo,monospace">'+txt+'</text>');
   }
-  cota(xL-72,yFundo,yTopo,(A.lblVaso ? 'h tomadas ' : 'h vaso ')+Math.round(r.vaso)+' mm');
-  if(D.lp==='capilar' && atual !== "pernaumida" && atual !== "pernaprod") cota(xR+118,yHPvis,yLPvis,'entre tomadas '+Math.round(r.sep)+' mm','#2F9BD8');
+  cota(xL-72,yFundo,yTopo,(A.lblVaso ? T('h tomadas') : T('h vaso'))+' '+Math.round(r.vaso)+' mm');
+  if(D.lp==='capilar' && atual !== "pernaumida" && atual !== "pernaprod") cota(xR+118,yHPvis,yLPvis,T('entre tomadas')+' '+Math.round(r.sep)+' mm','#2F9BD8');
   if(!big){
     if(A.altBaixo) cota(xT+70,yHPvis,yT,'TX ↓ '+Math.round(r.alt)+' mm','#FFB020');
     else cota(xT+70,yHPvis,yT,'TX '+Math.round(r.alt)+' mm','#FFB020');
@@ -625,15 +942,15 @@ function svgDraw(r){
     // dreno de água (embaixo)
     s.push('<rect x="'+(cxv-12)+'" y="'+yDren+'" width="24" height="100" fill="'+(vAgua.aberta?'#2F9BD8':'none')+'" fill-opacity=".55" stroke="#526873" stroke-width="2.5"/>');
     s.push(valvSvg(cxv, yDren+46, true, vAgua.aberta, kv));
-    s.push('<text x="'+(cxv+30)+'" y="'+(yDren+40)+'" fill="'+corTxt+'" font-size="15" font-weight="700" '+fonte+'>V-ÁGUA · '+(vAgua.aberta?'ABERTA':'FECHADA')+'</text>');
-    s.push('<text x="'+(cxv+30)+'" y="'+(yDren+60)+'" fill="'+corTxt+'" font-size="13" '+fonte+'>abre '+vAgua.abre+'% · fecha '+vAgua.fecha+'%</text>');
-    s.push('<text x="'+cxv+'" y="'+(yDren+128)+'" fill="'+corTxt+'" font-size="14" font-weight="700" text-anchor="middle" '+fonte+'>ÁGUA ▼</text>');
+    s.push('<text x="'+(cxv+30)+'" y="'+(yDren+40)+'" fill="'+corTxt+'" font-size="15" font-weight="700" '+fonte+'>'+T('V-ÁGUA')+' · '+(vAgua.aberta?T('ABERTA'):T('FECHADA'))+'</text>');
+    s.push('<text x="'+(cxv+30)+'" y="'+(yDren+60)+'" fill="'+corTxt+'" font-size="13" '+fonte+'>'+T('abre')+' '+vAgua.abre+'% · '+T('fecha')+' '+vAgua.fecha+'%</text>');
+    s.push('<text x="'+cxv+'" y="'+(yDren+128)+'" fill="'+corTxt+'" font-size="14" font-weight="700" text-anchor="middle" '+fonte+'>'+T('ÁGUA')+' ▼</text>');
     // saída de produto (lado direito, parte de cima)
     s.push('<rect x="'+xR+'" y="'+(yPr-7)+'" width="150" height="14" fill="'+(vProd.aberta?'#FFB020':'none')+'" fill-opacity=".6" stroke="#526873" stroke-width="2.5"/>');
     s.push(valvSvg(xR+72, yPr, false, vProd.aberta, kv));
-    s.push('<text x="'+(xR+8)+'" y="'+(yPr-42)+'" fill="'+corTxt+'" font-size="15" font-weight="700" '+fonte+'>V-PRODUTO · '+(vProd.aberta?'ABERTA':'FECHADA')+'</text>');
-    s.push('<text x="'+(xR+8)+'" y="'+(yPr-26)+'" fill="'+corTxt+'" font-size="13" '+fonte+'>abre '+vProd.abre+'% · fecha '+vProd.fecha+'%</text>');
-    s.push('<text x="'+(xR+158)+'" y="'+(yPr+5)+'" fill="'+corTxt+'" font-size="14" font-weight="700" '+fonte+'>PRODUTO ▶</text>');
+    s.push('<text x="'+(xR+8)+'" y="'+(yPr-42)+'" fill="'+corTxt+'" font-size="15" font-weight="700" '+fonte+'>'+T('V-PRODUTO')+' · '+(vProd.aberta?T('ABERTA'):T('FECHADA'))+'</text>');
+    s.push('<text x="'+(xR+8)+'" y="'+(yPr-26)+'" fill="'+corTxt+'" font-size="13" '+fonte+'>'+T('abre')+' '+vProd.abre+'% · '+T('fecha')+' '+vProd.fecha+'%</text>');
+    s.push('<text x="'+(xR+158)+'" y="'+(yPr+5)+'" fill="'+corTxt+'" font-size="14" font-weight="700" '+fonte+'>'+T('PRODUTO')+' ▶</text>');
   }
 
   return s.join('');
@@ -691,16 +1008,16 @@ function render(){
   mostra("rowMaDif", isFinite(maEsp) && isFinite(maT)); $("cMaDif").textContent = sg(maT - maEsp, 2) + " mA";
   var ve = $("cEsc"); ve.className = "verdict";
   if(r.erros.length){
-    ve.textContent = "Corrija o aviso vermelho acima: sem isso o LRV e o URV não são confiáveis.";
+    ve.textContent = T("Corrija o aviso vermelho acima: sem isso o LRV e o URV não são confiáveis.");
     ve.className = "verdict bad";
   } else if(!temPV){
-    ve.textContent = "Digite o PV medido no Trex (em mmH₂O) para conferir a escala.";
+    ve.textContent = T("Digite o PV medido no Trex (em mmH₂O) para conferir a escala.");
   } else if(!faixaOk){
-    ve.textContent = "Faixa inválida: o URV é igual ao LRV.";
+    ve.textContent = T("Faixa inválida: o URV é igual ao LRV.");
   } else if(pcEsp < 0 || pcEsp > 100){
-    ve.textContent = "PV fora da faixa configurada. A corrente real depende dos limites de saída do transmissor, e o mA acima é só a conta linear.";
+    ve.textContent = T("PV fora da faixa configurada. A corrente real depende dos limites de saída do transmissor, e o mA acima é só a conta linear.");
   } else {
-    ve.textContent = "PV dentro da faixa configurada.";
+    ve.textContent = T("PV dentro da faixa configurada.");
   }
 
   var vl = $("cLgMsg"); vl.className = "verdict";
@@ -708,30 +1025,30 @@ function render(){
   var comp = lgOk && isFinite(pcEsp);
   mostra("rowLgPv", comp); mostra("rowLgDif", comp); mostra("rowLgPp", comp);
   if(lgTxt === ""){
-    vl.textContent = "Nível físico não conferido. Informe o nível visual do LG para comparar.";
+    vl.textContent = T("Nível físico não conferido. Informe o nível visual do LG para comparar.");
   } else if(!lgOk){
-    vl.textContent = "Digite o nível visual do LG entre 0 e 100.";
+    vl.textContent = T("Digite o nível visual do LG entre 0 e 100.");
   } else if(!isFinite(pcEsp)){
-    vl.textContent = "Informe o PV medido no Trex para comparar com o LG.";
+    vl.textContent = T("Informe o PV medido no Trex para comparar com o LG.");
   } else {
     var pvLg = r.LRV + (lg / 100) * faixa;
     var pp = pcEsp - lg;
     $("cLgPv").textContent = br(pvLg, 1) + " mmH₂O";
     $("cLgDif").textContent = sg(medido - pvLg, 1) + " mmH₂O";
-    $("cLgPp").textContent = sg(pp, 1) + " pontos";
-    var sentido = Math.abs(pp) < 0.05 ? "LT e LG indicam o mesmo nível."
-      : "LT indica " + br(Math.abs(pp), 1) + " pontos percentuais " + (pp > 0 ? "acima" : "abaixo") + " do LG.";
-    vl.textContent = "Desvio estimado em relação ao LG (leitura visual). " + sentido;
+    $("cLgPp").textContent = sg(pp, 1) + " " + T("pontos");
+    var sentido = Math.abs(pp) < 0.05 ? T("LT e LG indicam o mesmo nível.")
+      : TF(pp > 0 ? "LT indica {0} pontos percentuais acima do LG." : "LT indica {0} pontos percentuais abaixo do LG.", [br(Math.abs(pp), 1)]);
+    vl.textContent = T("Desvio estimado em relação ao LG (leitura visual).") + " " + sentido;
   }
 
   // texto dos rótulos
-  if(A.lblInf)  $("lblInf").textContent  = A.lblInf;
-  if(A.lblSup)  $("lblSup").textContent  = A.lblSup;
-  if(A.lblAlt)  $("lblAlt").textContent  = A.lblAlt;
-  $("lblSpan").textContent = A.lblSpan || "Span · 0 a 100%";
-  $("lblVaso").textContent = A.lblVaso || "Altura útil do vaso";
-  $("hintAlt").textContent = A.hintAlt || "";
-  $("hintInf").textContent = A.hintInf || "";
+  if(A.lblInf)  $("lblInf").textContent  = T(A.lblInf);
+  if(A.lblSup)  $("lblSup").textContent  = T(A.lblSup);
+  if(A.lblAlt)  $("lblAlt").textContent  = T(A.lblAlt);
+  $("lblSpan").textContent = T(A.lblSpan || "Span · 0 a 100%");
+  $("lblVaso").textContent = T(A.lblVaso || "Altura útil do vaso");
+  $("hintAlt").textContent = T(A.hintAlt || "");
+  $("hintInf").textContent = T(A.hintInf || "");
 }
 
 
@@ -765,7 +1082,7 @@ function syncVisualSliders(r){
   }
   if(pct){
     var lgMaxPct = getLGRange(r);
-    pct.textContent = (lgMaxPct ? Math.max(0, Math.min(100, r.nivel/lgMaxPct*100)) : 0).toFixed(1).replace('.',',') + '%';
+    pct.textContent = (lgMaxPct ? Math.max(0, Math.min(100, r.nivel/lgMaxPct*100)) : 0).toFixed(1).replace('.',DEC[LANG]) + '%';
     $("lgPctBox").textContent = pct.textContent;
     var pcAtual = lgMaxPct ? r.nivel / lgMaxPct * 100 : 0, tol = (lgMaxPct ? 50 / lgMaxPct : 1) + 0.05;
     Array.prototype.forEach.call(document.querySelectorAll("#lgQuick button"), function(b){
@@ -773,9 +1090,9 @@ function syncVisualSliders(r){
     });
   }
   if(note){
-    note.textContent = atual === "remoto"
+    note.textContent = T(atual === "remoto"
       ? "Dois selos remotos: mover o corpo do transmissor entre as tomadas altera o desenho, mas não altera a PV; as colunas do mesmo fluido de enchimento se compensam no ΔP."
-      : (r.A.hintAlt || "A posição do transmissor participa do cálculo conforme o arranjo selecionado.");
+      : (r.A.hintAlt || "A posição do transmissor participa do cálculo conforme o arranjo selecionado."));
   }
   ajustaControles();
 }
@@ -842,10 +1159,10 @@ function pintaSalvos(){
     var b = document.createElement("button");
     b.type = "button";
     b.className = "chip" + (o.tag === $("tagName").value ? " on" : "");
-    b.innerHTML = '<span>' + esc(o.tag) + '</span><span class="x" aria-label="Remover">×</span>';
+    b.innerHTML = '<span>' + esc(o.tag) + '</span><span class="x" aria-label="' + T("Remover") + '">×</span>';
     b.addEventListener("click", function(ev){
       if(ev.target.classList.contains("x")){
-        if(confirm("Remover " + o.tag + " da lista?")){
+        if(confirm(TF("Remover {0} da lista?", [o.tag]))){
           var L = lista(); L.splice(i,1); grava(L); pintaSalvos();
         }
       } else {
@@ -858,7 +1175,7 @@ function pintaSalvos(){
   if(!v.length){
     var e = document.createElement("span");
     e.className = "chip add";
-    e.textContent = "Nenhum vaso salvo ainda";
+    e.textContent = T("Nenhum vaso salvo ainda");
     box.appendChild(e);
   }
 }
@@ -886,7 +1203,7 @@ ordem.forEach(function(k){
   var A = ARR[k];
   var b = document.createElement("button");
   b.type = "button"; b.className = "arr"; b.dataset.k = k;
-  b.innerHTML = "<b>" + A.nome + "</b><span>" + A.sub + "</span>"; b.setAttribute("aria-label", A.nome + ". " + A.sub);
+  b.innerHTML = "<b>" + T(A.nome) + "</b><span>" + T(A.sub) + "</span>"; b.setAttribute("aria-label", T(A.nome) + ". " + T(A.sub));
   b.addEventListener("click", function(){
     atual = k; aplicaArranjo();
     sobeParaVaso();   // ao escolher o tipo de vaso, sobe direto para o desenho
@@ -935,7 +1252,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".pm"), function(b){
     render();
   });
 });
-$("tagName").addEventListener("input", function(){ document.title = $("tagName").value + " · Régua de nível"; });
+$("tagName").addEventListener("input", function(){ document.title = $("tagName").value + " · " + T("Régua de nível"); });
 
 /* atalhos de densidade de produto — acrescentar aqui os produtos Braskem (nome + densidade confirmada) */
 var PRODUTOS = [
@@ -943,13 +1260,16 @@ var PRODUTOS = [
   {n:"Óleo", d:0.70},
   {n:"", d:0.547}
 ];
+var PRODBTN = [];
+function rotuloProd(p){ return (p.n ? T(p.n) + " " : "") + String(p.d).replace(".", DEC[LANG]); }
 ["dProd","dSel","dLeve","dPes"].forEach(function(id){
   var box = document.createElement("div");
   box.className = "presets prodpres";
   PRODUTOS.forEach(function(p){
     var b = document.createElement("button");
     b.type = "button";
-    b.textContent = (p.n ? p.n + " " : "") + String(p.d).replace(".", ",");
+    b.textContent = rotuloProd(p);
+    PRODBTN.push({b:b, p:p});
     b.addEventListener("click", function(){ $(id).value = p.d; render(); });
     box.appendChild(b);
   });
@@ -984,7 +1304,7 @@ Array.prototype.forEach.call(document.querySelectorAll("#lgQuick button"), funct
     var v = Math.round(max * pct / 100);
     $("lvl").value = v; $("oLvl").value = v;
     sincroniza("lvl"); render();
-    toast("LG em " + pct + "%  ·  " + v + " mm");
+    toast(TF("LG em {0}%  ·  {1} mm", [pct, v]));
   });
 });
 
@@ -993,11 +1313,11 @@ $("btnSim").addEventListener("click", simAlterna);
 
 $("btnSave").addEventListener("click", function(){
   var tag = $("tagName").value.trim();
-  if(!tag){ toast("Dê um nome à tag antes de salvar"); $("tagName").focus(); return; }
+  if(!tag){ toast(T("Dê um nome à tag antes de salvar")); $("tagName").focus(); return; }
   var L = lista(), o = snapshot();
   var i = L.findIndex(function(x){ return x.tag === tag; });
   if(i >= 0) L[i] = o; else L.push(o);
-  grava(L); pintaSalvos(); toast(i >= 0 ? tag + " atualizado" : tag + " salvo");
+  grava(L); pintaSalvos(); toast(TF(i >= 0 ? "{0} atualizado" : "{0} salvo", [tag]));
 });
 
 $("btnNew").addEventListener("click", function(){
@@ -1015,6 +1335,56 @@ if($("vAlt")){
     $("alt").value = this.value; $("oAlt").value = this.value; render();
   });
 }
+
+/* ---------------- troca de idioma ---------------- */
+/* Guarda os textos fixos do HTML (em português) para poder traduzir e voltar. */
+var EST = [], ATR = [];
+(function(){
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+  while((n = w.nextNode())){
+    var p = n.parentNode;
+    if(p.nodeName === "SCRIPT" || p.nodeName === "STYLE") continue;
+    if(p.closest("#svg,#arrs,#saved,#toast")) continue;       // estes são montados pelo código, já com T()
+    var m = n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if(m[2]) EST.push({n:n, a:m[1], pt:m[2], z:m[3]});
+  }
+  ["aria-label","placeholder","title"].forEach(function(at){
+    Array.prototype.forEach.call(document.querySelectorAll("[" + at + "]"), function(el){
+      if(el.closest("#arrs,#saved")) return;
+      ATR.push({el:el, at:at, pt:el.getAttribute(at)});
+    });
+  });
+})();
+function traduzEstatico(){
+  EST.forEach(function(e){ e.n.nodeValue = e.a + T(e.pt) + e.z; });
+  ATR.forEach(function(e){ e.el.setAttribute(e.at, T(e.pt)); });
+}
+function rotulaArranjos(){
+  Array.prototype.forEach.call(document.querySelectorAll("#arrs .arr"), function(b){
+    var A = ARR[b.dataset.k];
+    b.innerHTML = "<b>" + T(A.nome) + "</b><span>" + T(A.sub) + "</span>";
+    b.setAttribute("aria-label", T(A.nome) + ". " + T(A.sub));
+  });
+}
+function setLang(l){
+  if(l !== "pt" && !TR[l]) return;
+  LANG = l; store.set("lang", l);
+  document.documentElement.lang = ({pt:"pt-BR", en:"en", es:"es"})[l];
+  Array.prototype.forEach.call(document.querySelectorAll("#langSw button"), function(b){
+    var on = (b.dataset.l === l);
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  traduzEstatico();
+  rotulaArranjos();
+  PRODBTN.forEach(function(x){ x.b.textContent = rotuloProd(x.p); });
+  $("btnSim").textContent = simTimer ? T("⏸ Parar") : T("▶ Simular");
+  pintaSalvos();
+  render();
+}
+Array.prototype.forEach.call(document.querySelectorAll("#langSw button"), function(b){
+  b.addEventListener("click", function(){ setLang(b.dataset.l); });
+});
+if(LANG !== "pt") setLang(LANG);
 
 pintaSalvos();
 aplicaArranjo();
