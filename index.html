@@ -847,7 +847,12 @@ function pintaSalvos(){
         if(confirm("Remover " + o.tag + " da lista?")){
           var L = lista(); L.splice(i,1); grava(L); pintaSalvos();
         }
-      } else { aplicar(o); pintaSalvos(); }
+      } else {
+        aplicar(o); pintaSalvos();
+        // ao tocar numa tag salva, sobe direto para o desenho do vaso
+        var st = document.querySelector(".stage");
+        if(st) st.scrollIntoView({behavior:"smooth", block:"start"});
+      }
     });
     box.appendChild(b);
   });
