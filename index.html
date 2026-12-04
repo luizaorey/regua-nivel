@@ -432,9 +432,7 @@ function simAlterna(){
   if(simTimer){ clearInterval(simTimer); simTimer = null; $("btnSim").textContent = "▶ Simular"; return; }
   var r = calc(), lg = getLGRange(r);
   simPct = lg ? r.nivel / lg * 100 : 0; simUltimo = null;
-  // ao iniciar a simulação, sobe direto para o desenho do vaso (de uma vez: a simulação redesenha a cada 0,1 s)
-  var st = document.querySelector(".stage");
-  if(st) st.scrollIntoView({behavior:"auto", block:"start"});
+  sobeParaVaso();   // ao iniciar a simulação, sobe direto para o desenho do vaso
   simTimer = setInterval(simPasso, 100);
   $("btnSim").textContent = "⏸ Parar";
 }
@@ -852,9 +850,7 @@ function pintaSalvos(){
         }
       } else {
         aplicar(o); pintaSalvos();
-        // ao tocar numa tag salva, sobe direto para o desenho do vaso
-        var st = document.querySelector(".stage");
-        if(st) st.scrollIntoView({behavior:"smooth", block:"start"});
+        sobeParaVaso();   // ao tocar numa tag salva, sobe direto para o desenho do vaso
       }
     });
     box.appendChild(b);
@@ -868,6 +864,17 @@ function pintaSalvos(){
 }
 function esc(s){ return String(s).replace(/[<>&]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;"}[c]; }); }
 
+/* sobe a tela até o desenho do vaso. Instantâneo (a rolagem suave falha quando o desenho muda de altura)
+   e repetido logo depois, caso o layout ainda tenha se ajustado. */
+function sobeParaVaso(){
+  var st = document.querySelector(".stage");
+  if(!st) return;
+  function vai(){ st.scrollIntoView({behavior:"auto", block:"start"}); }
+  vai();
+  requestAnimationFrame(vai);
+  setTimeout(vai, 150);
+}
+
 function toast(t){
   var el = $("toast");
   el.textContent = t; el.classList.add("on");
@@ -880,7 +887,10 @@ ordem.forEach(function(k){
   var b = document.createElement("button");
   b.type = "button"; b.className = "arr"; b.dataset.k = k;
   b.innerHTML = "<b>" + A.nome + "</b><span>" + A.sub + "</span>"; b.setAttribute("aria-label", A.nome + ". " + A.sub);
-  b.addEventListener("click", function(){ atual = k; aplicaArranjo(); });
+  b.addEventListener("click", function(){
+    atual = k; aplicaArranjo();
+    sobeParaVaso();   // ao escolher o tipo de vaso, sobe direto para o desenho
+  });
   $("arrs").appendChild(b);
 });
 
