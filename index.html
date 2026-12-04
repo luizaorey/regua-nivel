@@ -432,6 +432,9 @@ function simAlterna(){
   if(simTimer){ clearInterval(simTimer); simTimer = null; $("btnSim").textContent = "▶ Simular"; return; }
   var r = calc(), lg = getLGRange(r);
   simPct = lg ? r.nivel / lg * 100 : 0; simUltimo = null;
+  // ao iniciar a simulação, sobe direto para o desenho do vaso (de uma vez: a simulação redesenha a cada 0,1 s)
+  var st = document.querySelector(".stage");
+  if(st) st.scrollIntoView({behavior:"auto", block:"start"});
   simTimer = setInterval(simPasso, 100);
   $("btnSim").textContent = "⏸ Parar";
 }
