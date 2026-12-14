@@ -186,6 +186,13 @@ var LANG = idiomaInicial();
 
 var TR = {
 en:{
+"Vaso aberto":"Open vessel",
+"Alta direta no produto, baixa para a atmosfera":"High side direct on product, low side to atmosphere",
+"Tomada de alta abaixo do fundo":"High-side tap below the bottom",
+"Transmissor abaixo da tomada de alta":"Transmitter below the high-side tap",
+"Sem capilar do outro lado, descer o transmissor alaga mais perna e soma pressão.":"With no capillary on the other side, lowering the transmitter floods more leg and adds pressure.",
+"O trecho entre o bocal e o fundo fica sempre cheio de produto: é a supressão.":"The stretch between the nozzle and the bottom is always full of product: that is the suppression.",
+"ABERTO · ATMOSFERA":"OPEN · ATMOSPHERE",
 "Régua de Nível":"Level Ruler",
 "Simulador de transmissor DP":"DP transmitter simulator",
 "Tag do instrumento":"Instrument tag",
@@ -330,6 +337,13 @@ en:{
 "Desvio estimado em relação ao LG (leitura visual).":"Estimated deviation from the LG (visual reading)."
 },
 es:{
+"Vaso aberto":"Recipiente abierto",
+"Alta direta no produto, baixa para a atmosfera":"Alta directa en el producto, baja a la atmósfera",
+"Tomada de alta abaixo do fundo":"Toma de alta por debajo del fondo",
+"Transmissor abaixo da tomada de alta":"Transmisor por debajo de la toma de alta",
+"Sem capilar do outro lado, descer o transmissor alaga mais perna e soma pressão.":"Sin capilar del otro lado, bajar el transmisor inunda más pierna y suma presión.",
+"O trecho entre o bocal e o fundo fica sempre cheio de produto: é a supressão.":"El tramo entre la boquilla y el fondo queda siempre lleno de producto: es la supresión.",
+"ABERTO · ATMOSFERA":"ABIERTO · ATMÓSFERA",
 "Régua de Nível":"Regla de Nivel",
 "Simulador de transmissor DP":"Simulador de transmisor DP",
 "Tag do instrumento":"Tag del instrumento",
@@ -488,8 +502,8 @@ function TF(s, a){
 /* ---------------- arranjos ---------------- */
 var ARR = {
   direto:{
-    nome:"Direto · lado de baixa aberto",
-    sub:"Tanque atmosférico, sem capilar",
+    nome:"Vaso aberto",
+    sub:"Alta direta no produto, baixa para a atmosfera",
     campos:["nivel","vaso","inf","alt","span","dens","med"],
     dens:["prod"],
     lblInf:"Tomada de alta abaixo do fundo",
@@ -497,7 +511,8 @@ var ARR = {
     hintAlt:"Sem capilar do outro lado, descer o transmissor alaga mais perna e soma pressão.",
     hintInf:"O trecho entre o bocal e o fundo fica sempre cheio de produto: é a supressão.",
     desenho:{lp:"aberto",hp:"direto",camara:false},
-    altBaixo:true
+    altBaixo:true,
+    padrao:{inf:0, alt:280}
   },
   camara:{
     nome:"Câmara externa",
@@ -580,7 +595,7 @@ var ARR = {
     iface:true
   }
 };
-var ordem = ["remoto","remoto2","pernaumida","pernaprod","interface2"];
+var ordem = ["remoto","remoto2","pernaumida","pernaprod","interface2","direto"];
 var atual = "remoto";
 
 /* ---------------- pares slider + caixa ---------------- */
@@ -672,7 +687,7 @@ function calc(){
     if(!(isFinite(v) && v > 0)) erros.push(T(DNOME[k][1]));
   });
   if(!(parseFloat($("oSpn").value) > 0)) erros.push(T("Span vazio ou zero."));
-  if(atual === "remoto" || atual === "pernaumida" || atual === "pernaprod"){
+  if(atual === "direto" || atual === "remoto" || atual === "pernaumida" || atual === "pernaprod"){
     if(!(vaso > 0)) erros.push(T("Altura do vaso vazia ou zero."));
   }
   if(atual === "remoto2"){
@@ -762,7 +777,8 @@ function svgDraw(r){
   // Geometria VISUAL fixa: mover o transmissor nunca redimensiona nem desloca o vaso.
   // As cotas numéricas continuam vindo do cálculo real; o desenho é didático e permanece estável.
   var i2 = (atual === "interface2");              // interface: vaso maior, sem cursor TX
-  var big = i2 || atual === "remoto" || atual === "remoto2" || atual === "pernaumida" || atual === "pernaprod";   // vaso grande (alto e proporcional), sem cursor TX
+  var aberto = (atual === "direto");
+  var big = i2 || aberto || atual === "remoto" || atual === "remoto2" || atual === "pernaumida" || atual === "pernaprod";   // vaso grande (alto e proporcional), sem cursor TX
   var cx = big ? 313 : 270, wv = big ? 250 : 150;
   var xL = cx - wv/2, xR = cx + wv/2;
   var yTopo = big ? 64 : 82, yFundo = big ? 504 : 352, cap = 30;   // interface: vaso sobe e cresce, abrindo espaço embaixo p/ válvulas
@@ -783,6 +799,18 @@ function svgDraw(r){
     + '</defs>');
 
   // vaso fixo
+  if(aberto){
+    // sem tampa: paredes sobem retas e a boca fica aberta para a atmosfera
+    var yBoca = yTopo - 22;
+    s.push('<path d="M'+xL+','+yBoca+' L'+xL+','+yFundo
+      +' Q'+xL+','+(yFundo+cap)+' '+cx+','+(yFundo+cap)
+      +' Q'+xR+','+(yFundo+cap)+' '+xR+','+yFundo
+      +' L'+xR+','+yBoca+'" fill="url(#steel)" stroke="#435963" stroke-width="2"/>');
+    s.push('<path d="M'+(xL+10)+','+yBoca+' L'+(xL+10)+','+(yFundo-8)+' Q'+(xL+10)+','+(yFundo+17)+' '+cx+','+(yFundo+17)+' Q'+(xR-10)+','+(yFundo+17)+' '+(xR-10)+','+(yFundo-8)+' L'+(xR-10)+','+yBoca+' Z" fill="#07131a" opacity=".70"/>');
+    s.push('<rect x="'+(xL-5)+'" y="'+(yBoca-4)+'" width="20" height="5" rx="2" fill="#687983" stroke="#334953"/>');
+    s.push('<rect x="'+(xR-15)+'" y="'+(yBoca-4)+'" width="20" height="5" rx="2" fill="#687983" stroke="#334953"/>');
+    s.push('<text x="'+cx+'" y="'+(yBoca-9)+'" text-anchor="middle" fill="#314b59" font-size="10.5" font-weight="700" font-family="ui-monospace,Menlo,monospace">'+T('ABERTO · ATMOSFERA')+'</text>');
+  } else {
   s.push('<path d="M'+xL+','+yTopo+' L'+xL+','+yFundo
     +' Q'+xL+','+(yFundo+cap)+' '+cx+','+(yFundo+cap)
     +' Q'+xR+','+(yFundo+cap)+' '+xR+','+yFundo
@@ -790,6 +818,7 @@ function svgDraw(r){
     +' Q'+xR+','+(yTopo-cap)+' '+cx+','+(yTopo-cap)
     +' Q'+xL+','+(yTopo-cap)+' '+xL+','+yTopo+' Z" fill="url(#steel)" stroke="#435963" stroke-width="2"/>');
   s.push('<path d="M'+(xL+10)+','+(yTopo+12)+' L'+(xL+10)+','+(yFundo-8)+' Q'+(xL+10)+','+(yFundo+17)+' '+cx+','+(yFundo+17)+' Q'+(xR-10)+','+(yFundo+17)+' '+(xR-10)+','+(yFundo-8)+' L'+(xR-10)+','+(yTopo+12)+' Q'+(xR-10)+','+(yTopo-10)+' '+cx+','+(yTopo-10)+' Q'+(xL+10)+','+(yTopo-10)+' '+(xL+10)+','+(yTopo+12)+' Z" fill="#07131a" opacity=".70"/>');
+  }
 
   // LG é uma régua de conferência ENTRE AS TOMADAS.
   // 0% = tomada inferior / HP (alta) e 100% = tomada superior / LP (baixa).
@@ -886,7 +915,7 @@ function svgDraw(r){
     yT = yHPvis - fUp * (yHPvis-yLPvis);
     yT = Math.max(75, Math.min(big ? 520 : 398, yT));
   }
-  if(atual === "remoto2") yT = yHPvis + 52;   // transmissor abaixo das tomadas
+  if(atual === "remoto2" || aberto) yT = yHPvis + 52;   // transmissor abaixo das tomadas
   if(i2 || atual === "remoto") yT = yHPvis - 9;            // interface: transmissor fixo; a entrada de alta (yT+9) fica na mesma linha da tomada de alta
 
   // transmissor mais legível
@@ -902,7 +931,9 @@ function svgDraw(r){
     // HP: ligação direta sai da tomada inferior e chega ao lado de alta do TX.
     s.push('<path d="M'+cx+','+(yHPvis+25)+' L'+(xT-62)+','+(yHPvis+25)+' Q'+(xT-46)+','+(yHPvis+25)+' '+(xT-46)+','+(yT+9)+' L'+(xT-wT/2)+','+(yT+9)+'" fill="none" stroke="#d34b42" stroke-width="3"/>');
   } else {
-    if(D.hp === 'capilar'){
+    if(aberto){
+      s.push('<path d="M'+(xR+30)+','+yHP+' L'+(xR+46)+','+yHP+' L'+(xR+46)+','+(yT+9)+' L'+(xT-wT/2)+','+(yT+9)+'" fill="none" stroke="#d34b42" stroke-width="3"/>');
+    } else if(D.hp === 'capilar'){
       s.push('<path d="M'+(xR+30)+','+yHP+' C'+(xR+85)+','+yHP+' '+(xT-70)+','+(yT+9)+' '+(xT-wT/2)+','+(yT+9)+'" fill="none" stroke="#d34b42" stroke-width="3"/>');
     } else {
       s.push('<path d="M'+(xR+30)+','+yHP+' L'+(xT-55)+','+yHP+' L'+(xT-55)+','+(yT+9)+' L'+(xT-wT/2)+','+(yT+9)+'" fill="none" stroke="#526873" stroke-width="3"/>');
@@ -924,13 +955,14 @@ function svgDraw(r){
   }
 
   // cotas: linhas independentes do vaso; mostram valor real sem deslocar componentes
-  function cota(x, y1, y2, txt, cor){
+  function cota(x, y1, y2, txt, cor, esq){
     if(Math.abs(y1-y2)<18) return;
     s.push('<line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+y2+'" stroke="'+(cor||'#718E97')+'" stroke-width="1" marker-start="url(#a2)" marker-end="url(#a1)"/>');
-    s.push('<text x="'+(x+8)+'" y="'+((y1+y2)/2+3)+'" fill="'+(cor||'#526873')+'" font-size="9.5" font-family="ui-monospace,Menlo,monospace">'+txt+'</text>');
+    s.push('<text x="'+(esq?x-8:x+8)+'" y="'+((y1+y2)/2+3)+'"'+(esq?' text-anchor="end"':'')+' fill="'+(cor||'#526873')+'" font-size="9.5" font-family="ui-monospace,Menlo,monospace">'+txt+'</text>');
   }
-  cota(xL-72,yFundo,yTopo,(A.lblVaso ? T('h tomadas') : T('h vaso'))+' '+Math.round(r.vaso)+' mm');
+  cota(aberto ? xR+214 : xL-72, yFundo, yTopo,(A.lblVaso ? T('h tomadas') : T('h vaso'))+' '+Math.round(r.vaso)+' mm', null, aberto);
   if(D.lp==='capilar' && atual !== "pernaumida" && atual !== "pernaprod") cota(xR+118,yHPvis,yLPvis,T('entre tomadas')+' '+Math.round(r.sep)+' mm','#2F9BD8');
+  if(aberto) cota(xR+68, yHPvis, yT, 'TX ↓ '+Math.round(r.alt)+' mm', '#9a5b00');
   if(!big){
     if(A.altBaixo) cota(xT+70,yHPvis,yT,'TX ↓ '+Math.round(r.alt)+' mm','#FFB020');
     else cota(xT+70,yHPvis,yT,'TX '+Math.round(r.alt)+' mm','#FFB020');
@@ -987,7 +1019,7 @@ function render(){
 
   // desenho
   if(atual === "interface2") valvEstado(r);
-  $("svg").setAttribute("viewBox", atual === "interface2" ? "0 0 700 690" : (atual === "remoto2" ? "0 0 700 590" : ((atual === "remoto" || atual === "pernaumida" || atual === "pernaprod") ? "0 0 700 560" : "0 0 700 460")));
+  $("svg").setAttribute("viewBox", atual === "interface2" ? "0 0 700 690" : (atual === "remoto2" ? "0 0 700 590" : ((atual === "direto" || atual === "remoto" || atual === "pernaumida" || atual === "pernaprod") ? "0 0 700 560" : "0 0 700 460")));
   $("svg").innerHTML = svgDraw(r);
   syncVisualSliders(r);
 
@@ -1111,7 +1143,7 @@ function aplicaArranjo(){
   $("panGeo").style.display = geoVisivel ? "" : "none";
   $("panValv").style.display = (A.campos.indexOf("valv") >= 0) ? "" : "none";
   if(atual !== "interface2" && simTimer) simAlterna();
-  document.querySelector(".stage").classList.toggle("notx", atual === "interface2" || atual === "remoto2" || atual === "remoto");
+  document.querySelector(".stage").classList.toggle("notx", atual === "interface2" || atual === "remoto2" || atual === "remoto" || atual === "direto");
   document.querySelector(".stage").classList.toggle("bigd", true);
   if(A.padrao && !A.padraoAplicado){
     A.padraoAplicado = true;
@@ -1145,6 +1177,7 @@ function aplicar(o){
   CAMPOS.forEach(function(k){ if(o[k] !== undefined){ $(k).value = o[k]; $("o"+cap(k)).value = o[k]; } });
   DENSF.forEach(function(k){ if(o[k] !== undefined) $(k).value = o[k]; });
   if(o.med !== undefined) $("med").value = o.med;
+  ARR[atual].padraoAplicado = true;   // vale o que foi salvo, não o valor inicial do arranjo
   aplicaArranjo();
 }
 function cap(k){ return k.charAt(0).toUpperCase() + k.slice(1); }
