@@ -504,15 +504,13 @@ var ARR = {
   direto:{
     nome:"Vaso aberto",
     sub:"Alta direta no produto, baixa para a atmosfera",
-    campos:["nivel","vaso","inf","alt","span","dens","med"],
+    campos:["nivel","vaso","alt","span","dens","med"],
     dens:["prod"],
-    lblInf:"Tomada de alta abaixo do fundo",
     lblAlt:"Transmissor abaixo da tomada de alta",
     hintAlt:"Sem capilar do outro lado, descer o transmissor alaga mais perna e soma pressão.",
-    hintInf:"O trecho entre o bocal e o fundo fica sempre cheio de produto: é a supressão.",
     desenho:{lp:"aberto",hp:"direto",camara:false},
     altBaixo:true,
-    padrao:{inf:0, alt:280}
+    padrao:{alt:280}
   },
   camara:{
     nome:"Câmara externa",
@@ -631,7 +629,11 @@ function calc(){
 
   var elev = 0, supr = 0, sep = 0, densMedida = dP, densCol = dF;
 
-  if(atual === "direto" || atual === "camara"){
+  if(atual === "direto"){
+    inf = 0;                                // vaso aberto: o 0% é na própria tomada, só conta a descida até o transmissor
+    supr = alt * dP;
+  }
+  else if(atual === "camara"){
     supr = (inf + alt) * dP;
   }
   else if(atual === "remoto"){
