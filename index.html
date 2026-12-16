@@ -64,6 +64,111 @@ input[type=range].hideslider{display:none}
 .lgquick{display:flex;gap:5px;margin-bottom:9px}.lgquick button{flex:1;background:#081521;border:1px solid var(--line);color:#9fb5c4;border-radius:7px;padding:7px 4px;font-size:11px;cursor:pointer}.lgquick button:active{border-color:var(--green);color:var(--green)}.lgquick button.on{border-color:var(--green);color:var(--green);background:#0b2a1a;font-weight:700;box-shadow:inset 0 0 0 1px var(--green)}
 .tagline{display:flex;gap:8px;align-items:center}.tagline .tagbox{flex:1;min-width:0;width:auto}
 .lang{display:flex;gap:4px;flex:0 0 auto}.lang button{background:#081521;border:1px solid var(--line);color:#9fb5c4;border-radius:8px;padding:10px 11px;font-size:12px;font-weight:700;cursor:pointer;min-width:42px}.lang button.on{border-color:var(--blue);color:var(--cyan);background:#0b2940}
+
+/* ===== Correr faixa · LT ===== */
+[hidden]{display:none!important}
+.cfpm{margin-left:5px;background:#081521;border:1px solid var(--line);color:var(--cyan);border-radius:9px;padding:11px 14px;font-size:18px;cursor:pointer;flex:0 0 auto}.cfpm:active{border-color:var(--blue)}
+.vistas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.vistas button{text-align:left;background:#0b1824;border:1px solid var(--line);border-radius:11px;padding:11px 13px;color:var(--muted);cursor:pointer}
+.vistas b{display:block;color:#dcebf3;font-size:13px;letter-spacing:.03em}.vistas span{display:block;font-size:10.5px;margin-top:2px}
+.vistas button.on{border-color:var(--blue);background:#0b2940;box-shadow:inset 0 0 0 1px rgba(39,168,255,.16)}.vistas button.on b{color:var(--cyan)}
+body.vcf .workspace,body.vcf .bottom-arr,body.vcf #tagName{display:none}
+.cf{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.cf-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 14px 4px;flex-wrap:wrap}
+.cf-hd h2{margin:0;font-size:20px;letter-spacing:.03em;color:var(--cyan)}.cf-hd p{margin:4px 0 0;color:var(--muted);font-size:12.5px;max-width:560px}
+.cf-ajuda{background:#0b2940;border:1px solid var(--blue);color:var(--cyan);border-radius:999px;padding:9px 14px 9px 10px;font-weight:700;font-size:12px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cf-ajuda i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#06121c;display:grid;place-items:center;font-weight:800;font-size:13px}
+.cf-aviso{margin:10px 14px 14px;padding:11px 13px;border:1px solid #b7791f;background:#33260c;color:#ffd58a;border-radius:9px;font-size:12.5px;line-height:1.5;font-weight:600}
+.cf-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.cf-in,.cf-out{display:flex;flex-direction:column;gap:12px;min-width:0}
+@media(min-width:1000px){.cf-grid{grid-template-columns:minmax(340px,430px) minmax(0,1fr);align-items:start}}
+.cf-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cf-modes button{text-align:left;background:#081521;border:1px solid var(--line);border-radius:10px;padding:11px 10px;color:var(--muted);cursor:pointer;min-height:58px}
+.cf-modes b{display:block;color:#dcebf3;font-size:13px}.cf-modes span{display:block;font-size:10.5px;margin-top:3px}
+.cf-modes button.on{border-color:var(--blue);background:#0b2940;box-shadow:inset 0 0 0 1px rgba(39,168,255,.16)}.cf-modes button.on b{color:var(--cyan)}
+.cf-f{padding:10px 0;border-bottom:1px solid rgba(35,56,75,.7)}.cf-f:last-child{border-bottom:0}
+.cf-f>label,.cf-f>.lab{display:block;color:#b8cad6;font-size:12.5px;margin-bottom:6px}.cf-f label small{color:#7f97a8;font-size:10.5px;margin-left:4px}
+.cf-box{display:flex;align-items:center;gap:6px}
+.cf-box input{flex:1;min-width:0;background:#07131e;border:1px solid var(--line);border-radius:9px;color:#e9f6ff;padding:11px 12px;text-align:right;font:600 22px ui-monospace,SFMono-Regular,Menlo,monospace}
+.cf-box input.cf-txt{text-align:left;font:16px/1.3 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--amber)}
+.cf-box input:focus{outline:2px solid var(--blue);border-color:var(--blue)}.cf-box input.bad{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.cf-box input[readonly]{color:var(--green);background:#08141d}
+.cf-box i{font-style:normal;color:#7f97a8;font-size:11px;min-width:40px}
+.cf-hint{font-size:10.5px;color:#738c9f;margin-top:5px;line-height:1.4}
+.cf-tg{display:flex;gap:6px;flex-wrap:wrap}.cf-tg button{flex:1;min-width:110px;background:#081521;border:1px solid var(--line);color:#9fb5c4;border-radius:9px;padding:11px 8px;font-size:12px;cursor:pointer;line-height:1.25}
+.cf-tg button.on{border-color:var(--blue);color:var(--cyan);background:#0b2940;font-weight:700}
+.cf-sub{font-size:10px;letter-spacing:.1em;color:#7f97a8;text-transform:uppercase;margin:6px 0 0;padding-top:10px;border-top:1px solid rgba(35,56,75,.7)}
+.cf-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cf-acoes button{background:#081521;border:1px solid var(--line);color:#c4d6e2;border-radius:9px;padding:13px 8px;font-weight:700;font-size:11.5px;cursor:pointer;letter-spacing:.02em;line-height:1.25}
+.cf-acoes button:active{border-color:var(--blue)}
+.cf-acoes .pri{grid-column:1/-1;background:var(--blue);border-color:var(--blue);color:#04121d;font-size:14px;padding:15px}
+.cf-acoes .pdf{color:var(--amber);border-color:#6b4f12}
+.cf-st{border-radius:11px;padding:12px 14px;font-weight:800;letter-spacing:.03em;font-size:13px;border:1px solid}
+.cf-st small{display:block;font-weight:500;letter-spacing:0;margin-top:3px;font-size:11.5px;line-height:1.4}
+.cf-st.sim{background:#33260c;border-color:#b7791f;color:#ffd58a}.cf-st.ok{background:#0e2a1a;border-color:#245c42;color:#7be4aa}.cf-st.neutro{background:#0b1824;border-color:var(--line);color:var(--muted);font-weight:600}
+.cf-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.cf-cards{grid-template-columns:1fr}}
+.cf-card{border:1px solid var(--line);background:#091722;border-radius:12px;padding:12px}
+.cf-card h4{margin:0 0 6px;font-size:11px;letter-spacing:.1em;color:#7f97a8}
+.cf-card.novo{border-color:#245c42;background:#0a1d17}.cf-card.novo h4{color:#7be4aa}
+.cf-kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1px solid rgba(35,56,75,.5)}.cf-kv:last-child{border-bottom:0}
+.cf-kv .k{color:#8aa2b3;font-size:11.5px}.cf-kv .v{font-weight:700;font-size:20px;color:#e9f6ff;text-align:right}.cf-kv .v small{font-size:10px;color:#7f97a8;margin-left:4px;font-weight:400}
+.cf-card.novo .cf-kv .v{color:var(--green)}
+.cf-dest{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cf-dest .d{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#07131e;min-width:0}
+.cf-dest .k{font-size:10px;letter-spacing:.08em;color:#7f97a8;text-transform:uppercase}.cf-dest .v{font-weight:700;font-size:23px;margin-top:3px;color:#e9f6ff;word-break:break-word}.cf-dest .s{font-size:10.5px;color:#7f97a8;margin-top:2px}
+.cf-dest .d.up .v{color:var(--amber)}.cf-dest .d.down .v{color:var(--cyan)}.cf-dest .d.ok .v{color:var(--green)}.cf-dest .d.bad .v{color:var(--red)}
+.cf-sent{margin:10px 0 0;padding:10px 12px;border-radius:9px;background:#07131e;border:1px solid var(--line);color:#b8cad6;font-size:12.5px;line-height:1.5}
+.cf-diag{padding:14px;border-radius:11px;border:1px solid;font-size:14px;line-height:1.5;font-weight:700}
+.cf-diag.zero{background:#33260c;border-color:#b7791f;color:#ffd58a}.cf-diag.span{background:#3a1411;border-color:#b3261e;color:#ffb4ab}.cf-diag.compat{background:#0e2a1a;border-color:#245c42;color:#7be4aa}
+.cf-diag small{display:block;font-weight:500;font-size:12px;margin-top:6px;opacity:.9}
+.cf-svgbox{display:block;width:100%;height:auto;max-height:520px}
+.cf-leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.cf-tabw{overflow-x:auto;margin-top:12px}.cf-tab{width:100%;border-collapse:collapse;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;min-width:300px}
+.cf-tab th{font:700 10px Inter,-apple-system,sans-serif;letter-spacing:.06em;color:#7f97a8;text-align:right;padding:6px 6px;border-bottom:1px solid var(--line);text-transform:uppercase}
+.cf-tab td{text-align:right;padding:8px 6px;border-bottom:1px solid rgba(35,56,75,.6);color:#dcebf3}.cf-tab td:first-child,.cf-tab th:first-child{text-align:left}.cf-tab td.n{color:var(--green)}.cf-tab td.m{color:var(--cyan)}
+.cf-tit{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cf-x{background:#081521;border:1px solid var(--line);color:#9fb5c4;border-radius:8px;width:34px;height:30px;cursor:pointer;font-size:16px;line-height:1}
+.passo{padding:10px 0;border-bottom:1px solid rgba(35,56,75,.7)}.passo b{display:block;color:var(--cyan);font-size:12.5px;margin-bottom:5px}
+.passo pre{margin:0;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e9f6ff;white-space:pre-wrap;word-break:break-word}
+.cf-fim{margin-top:10px;padding:11px;border-radius:9px;font-weight:800;letter-spacing:.03em;text-align:center}.cf-fim.ok{background:#0e2a1a;border:1px solid #245c42;color:#7be4aa}.cf-fim.bad{background:#3a1411;border:1px solid #b3261e;color:#ffb4ab}
+.cf-chk{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(35,56,75,.7);font-size:13px;color:#cfe0ea;cursor:pointer;line-height:1.4}.cf-chk:last-of-type{border-bottom:0}
+.cf-chk input{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--green)}
+.cf-obs{width:100%;min-height:84px;background:#07131e;border:1px solid var(--line);border-radius:9px;color:#e9f6ff;padding:10px;font:16px/1.4 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;resize:vertical}
+.cf-nota{font-size:11px;color:#7f97a8;line-height:1.45;margin-top:10px}
+.cf-modal{position:fixed;inset:0;background:rgba(2,8,14,.8);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto}
+.cf-modal-box{width:100%;max-width:780px;background:#0e1b29;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin:auto}
+.cf-modal-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0e1b29;border-radius:14px 14px 0 0;z-index:2}
+.cf-modal-hd h3{margin:0;font-size:15px;color:var(--cyan);letter-spacing:.03em}.cf-modal-hd .bt{display:flex;gap:8px;flex-wrap:wrap}
+.cf-modal-hd button{background:#081521;border:1px solid var(--line);color:#c4d6e2;border-radius:8px;padding:9px 12px;font-weight:700;font-size:12px;cursor:pointer}.cf-modal-hd button.pri{background:var(--blue);border-color:var(--blue);color:#04121d}
+.cf-modal-bd{padding:4px 16px 20px}.cf-modal-bd h4{color:var(--cyan);margin:16px 0 4px;font-size:13px}.cf-modal-bd p{margin:0;color:#c4d6e2;font-size:13.5px;line-height:1.55}
+.paper{background:#fff;color:#111}.paper .cf-modal-hd{background:#e9eff2;border-color:#c5d1d8}.paper .cf-modal-hd h3{color:#183041}.paper .cf-modal-hd button{background:#fff;border-color:#9bb0bb;color:#183041}.paper .cf-modal-hd button.pri{background:#1976c4;border-color:#1976c4;color:#fff}
+#cfRelDoc{padding:18px 20px 24px;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#111;overflow-wrap:anywhere}
+#cfRelDoc h1{font-size:20px;margin:0}#cfRelDoc h2{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:#183041;margin:18px 0 6px;padding-bottom:4px;border-bottom:2px solid #183041}
+#cfRelDoc .sub{color:#4a5d69;font-size:12px;margin:2px 0 10px}
+#cfRelDoc .badge{display:block;margin:10px 0 4px;padding:9px 12px;border:2px solid;border-radius:6px;font-weight:800;letter-spacing:.03em}.badge.sim{border-color:#b7791f;background:#fff4dc;color:#7a4b00}.badge.ok{border-color:#1a7a43;background:#e3f6ea;color:#0f5a2f}
+#cfRelDoc table{width:100%;border-collapse:collapse;font-size:12.5px}#cfRelDoc td,#cfRelDoc th{border:1px solid #b9c7ce;padding:5px 8px;text-align:left;vertical-align:top}#cfRelDoc th{background:#eef3f6;font-size:11px}
+#cfRelDoc td.r,#cfRelDoc th.r{text-align:right;font-variant-numeric:tabular-nums}
+#cfRelDoc pre{margin:0 0 8px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word}#cfRelDoc .ps{break-inside:avoid;margin-bottom:6px}#cfRelDoc .ps b{display:block;font-size:12px;color:#183041}
+#cfRelDoc .obs{min-height:60px;border:1px solid #b9c7ce;border-radius:4px;padding:8px;white-space:pre-wrap}
+#cfRelDoc .aviso{margin-top:14px;padding:9px 11px;border:1px solid #b7791f;background:#fff4dc;color:#5c3b00;font-size:12px;border-radius:4px}
+#cfRelDoc .chk{margin:2px 0}
+#cfRelDoc .rod{margin-top:12px;color:#5b6d78;font-size:11px}
+@media print{
+  @page{margin:12mm}
+  html{background:#fff!important}
+  body.rel-on{background:#fff!important;min-height:0;padding:0!important}
+  body.rel-on .app,body.rel-on .toast,body.rel-on .cf-modal:not(#cfRel){display:none!important}
+  body.rel-on #cfRel{position:static!important;display:block!important;background:none!important;padding:0!important;overflow:visible!important}
+  body.rel-on #cfRel .cf-modal-box{box-shadow:none!important;border:0!important;max-width:none!important;margin:0!important;border-radius:0!important}
+  body.rel-on #cfRel .cf-modal-hd{display:none!important}
+  #cfRelDoc{padding:0!important}
+  #cfRelDoc .badge,#cfRelDoc th,#cfRelDoc .aviso{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #cfRelDoc h2,#cfRelDoc table,#cfRelDoc .ps{break-inside:avoid}
+}
+
+.cf-fim.warn{background:#33260c;border-color:#b7791f;color:#ffd58a}
+@media(max-width:480px){.cf-tab{min-width:0;font-size:11px}.cf-tab th{font-size:9px;letter-spacing:0;padding:6px 3px}.cf-tab td{padding:8px 3px}}
 </style>
 </head>
 <body>
@@ -73,6 +178,11 @@ input[type=range].hideslider{display:none}
     <div class="tagline"><input type="text" class="tagbox" id="tagName" value="LT-971016" aria-label="Tag do instrumento" spellcheck="false"><div class="lang" id="langSw" role="group" aria-label="Idioma"><button type="button" data-l="pt" class="on" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div></div>
     <div class="status"><span class="dot"></span><span>SISTEMA OPERACIONAL</span><span class="mono" id="ehead">FMD72</span></div>
   </header>
+
+  <nav class="vistas" id="vistas" role="group" aria-label="Ferramenta">
+    <button type="button" class="on" data-v="regua" aria-pressed="true"><b>RÉGUA DE NÍVEL</b><span>Cálculo pelas cotas do vaso</span></button>
+    <button type="button" data-v="cf" aria-pressed="false"><b>CORRER FAIXA – LT</b><span>Correção de deslocamento da faixa</span></button>
+  </nav>
 
 
   <main class="workspace">
@@ -154,7 +264,127 @@ input[type=range].hideslider{display:none}
       <section class="panel"><div class="panel-title">ARQUIVO LOCAL</div><div class="save"><button type="button" id="btnSave">Salvar este vaso</button><button type="button" class="ghost" id="btnNew">Novo</button></div><p class="note">Os valores ficam salvos neste aparelho. A leitura de campo prevalece sobre o cálculo; a ferramenta serve para conferir a coerência física.</p></section>
     </aside>
   </main>
+
+  <main class="cf" id="cf" hidden>
+    <section class="panel">
+      <div class="cf-hd">
+        <div><h2>CORRER FAIXA – LT</h2><p>Correção de deslocamento da faixa de medição com preservação do span.</p></div>
+        <button type="button" class="cf-ajuda" id="cfAjudaBtn"><i>?</i><span>O QUE É CORRER FAIXA?</span></button>
+      </div>
+      <div class="cf-aviso" role="note">Correr faixa corrige um deslocamento constante da indicação. Uma única leitura permite calcular uma correção teórica, mas não comprova a causa do desvio. Investigue possíveis falhas de instalação, selagem, densidade, processo e calibração antes de alterar o transmissor.</div>
+    </section>
+
+    <div class="cf-grid">
+      <div class="cf-in">
+        <section class="panel"><div class="panel-title">MODALIDADE DE CÁLCULO</div><div class="panel-body">
+          <div class="cf-modes" id="cfModes" role="group" aria-label="Modalidade de cálculo">
+            <button type="button" data-m="1" class="on" aria-pressed="true"><b>Por porcentagem</b><span>do LG e do LT</span></button>
+            <button type="button" data-m="2" aria-pressed="false"><b>Medição com trena</b><span>altura física do produto</span></button>
+            <button type="button" data-m="3" aria-pressed="false"><b>PV da Trex</b><span>pressão diferencial atual</span></button>
+            <button type="button" data-m="4" aria-pressed="false"><b>Diagnóstico</b><span>desvio em dois pontos</span></button>
+          </div>
+        </div></section>
+
+        <section class="panel"><div class="panel-title">DADOS DO TRANSMISSOR</div><div class="panel-body">
+          <div class="cf-f" data-m="1234"><label for="cfTag">TAG do instrumento <small>opcional</small></label><div class="cf-box"><input type="text" class="cf-txt" id="cfTag" autocomplete="off" spellcheck="false" autocapitalize="characters"></div></div>
+          <div class="cf-f" data-m="1234"><label for="cfNome">Nome do instrumentista <small>opcional</small></label><div class="cf-box"><input type="text" class="cf-txt" id="cfNome" autocomplete="off" spellcheck="false"></div></div>
+
+          <div class="cf-f" data-m="123"><div class="lab">Saída do transmissor</div>
+            <div class="cf-tg" id="cfSaida" role="group" aria-label="Saída do transmissor"><button type="button" data-s="lin" class="on" aria-pressed="true">Linear (nível)</button><button type="button" data-s="nl" aria-pressed="false">Raiz quadrada ou não linear</button></div>
+            <div class="cf-hint">Vale para saída linear e faixa crescente (URV maior que o LRV).</div></div>
+
+          <div class="cf-f" data-m="123"><label for="cfLRV">LRV atual</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfLRV" placeholder="0"><button type="button" class="cfpm" data-t="cfLRV" aria-label="Trocar sinal">±</button><i>mmH₂O</i></div></div>
+          <div class="cf-f" data-m="123"><label for="cfURV">URV atual</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfURV" placeholder="0"><button type="button" class="cfpm" data-t="cfURV" aria-label="Trocar sinal">±</button><i>mmH₂O</i></div></div>
+          <div class="cf-f" data-m="123"><label for="cfSpan">Span atual <small>calculado: URV − LRV</small></label><div class="cf-box"><input type="text" id="cfSpan" readonly tabindex="-1" placeholder="—"><i>mmH₂O</i></div></div>
+
+          <div class="cf-f" data-m="12"><label for="cfLT">Indicação atual do LT</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfLT" placeholder="0"><button type="button" class="cfpm" data-t="cfLT" aria-label="Trocar sinal">±</button><i>%</i></div></div>
+
+          <div class="cf-f" data-m="3"><label for="cfPV">Pressão diferencial atual · PV da Trex</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfPV" placeholder="0"><button type="button" class="cfpm" data-t="cfPV" aria-label="Trocar sinal">±</button><i>mmH₂O</i></div></div>
+
+          <div class="cf-f" data-m="3"><div class="lab">Nível de referência do LG informado em</div>
+            <div class="cf-tg" id="cfRefUn" role="group" aria-label="Unidade da referência"><button type="button" data-u="pct" class="on" aria-pressed="true">Porcentagem (%)</button><button type="button" data-u="mm" aria-pressed="false">Milímetros (mm)</button></div></div>
+
+          <div class="cf-f" data-m="13" data-c="refpct"><label for="cfLG">Indicação de referência do LG</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfLG" placeholder="0"><button type="button" class="cfpm" data-t="cfLG" aria-label="Trocar sinal">±</button><i>%</i></div></div>
+
+          <div class="cf-f" data-m="23" data-c="fis"><label for="cfSpanFis">Altura física correspondente ao span do LT</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfSpanFis" placeholder="0"><i>mm</i></div>
+            <div class="cf-hint">Não confundir com o span de pressão em mmH₂O: aqui é a altura real, em milímetros, entre o 0% e o 100% do LT.</div></div>
+          <div class="cf-f" data-m="23" data-c="fis"><label for="cfAltMed">Altura do produto medida com a trena</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfAltMed" placeholder="0"><i>mm</i></div>
+            <div class="cf-hint">Medida a partir do zero do LG.</div></div>
+          <div class="cf-f" data-m="23" data-c="fis"><div class="lab">Zero do LG em relação ao zero do LT</div>
+            <div class="cf-tg" id="cfZero" role="group" aria-label="Zero do LG em relação ao zero do LT"><button type="button" data-z="alin" class="on" aria-pressed="true">Zeros alinhados</button><button type="button" data-z="acima" aria-pressed="false">Zero do LG acima do zero do LT</button><button type="button" data-z="abaixo" aria-pressed="false">Zero do LG abaixo do zero do LT</button></div></div>
+          <div class="cf-f" data-m="23" data-c="dif"><label for="cfDif">Diferença de altura entre os zeros</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfDif" placeholder="0"><i>mm</i></div>
+            <div class="cf-hint">Informe o valor sem sinal: o sentido vem da escolha acima.</div></div>
+
+          <div class="cf-f" data-m="4"><div class="cf-sub" style="border:0;padding:0;margin:0">PRIMEIRO PONTO</div></div>
+          <div class="cf-f" data-m="4"><label for="cfP1LG">Indicação do LG</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfP1LG" placeholder="0"><button type="button" class="cfpm" data-t="cfP1LG" aria-label="Trocar sinal">±</button><i>%</i></div></div>
+          <div class="cf-f" data-m="4"><label for="cfP1LT">Indicação do LT</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfP1LT" placeholder="0"><button type="button" class="cfpm" data-t="cfP1LT" aria-label="Trocar sinal">±</button><i>%</i></div></div>
+          <div class="cf-f" data-m="4"><div class="cf-sub" style="border:0;padding:0;margin:0">SEGUNDO PONTO</div></div>
+          <div class="cf-f" data-m="4"><label for="cfP2LG">Indicação do LG</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfP2LG" placeholder="0"><button type="button" class="cfpm" data-t="cfP2LG" aria-label="Trocar sinal">±</button><i>%</i></div></div>
+          <div class="cf-f" data-m="4"><label for="cfP2LT">Indicação do LT</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfP2LT" placeholder="0"><button type="button" class="cfpm" data-t="cfP2LT" aria-label="Trocar sinal">±</button><i>%</i></div></div>
+          <div class="cf-f" data-m="4"><label for="cfTol">Tolerância admissível</label><div class="cf-box"><input type="text" inputmode="decimal" autocomplete="off" id="cfTol" placeholder="0"><i>pontos percentuais</i></div>
+            <div class="cf-hint">Defina conforme os critérios técnicos do instrumento e da instalação.</div>
+            <div class="cf-hint">Os dois pontos devem ser níveis diferentes, de preferência bem separados dentro da faixa.</div></div>
+        </div></section>
+
+        <section class="panel"><div class="panel-body cf-acoes">
+          <button type="button" class="pri" id="cfCalc"><span id="cfCalcTxt" class="cf-dyn">CALCULAR CORREÇÃO</span></button>
+          <button type="button" id="cfMem">VER MEMÓRIA DE CÁLCULO</button>
+          <button type="button" id="cfCmp">COMPARAR FAIXAS</button>
+          <button type="button" id="cfCopia">COPIAR RESULTADOS</button>
+          <button type="button" id="cfLimpa">LIMPAR CAMPOS</button>
+          <button type="button" class="pdf" id="cfPdf">GERAR RELATÓRIO PDF</button>
+        </div></section>
+      </div>
+
+      <div class="cf-out">
+        <div id="cfStatus" class="cf-dyn" role="status" aria-live="polite"></div>
+        <section class="panel" id="cfPanRes" hidden><div class="panel-title" id="cfResTit">RESULTADO</div><div class="panel-body cf-dyn" id="cfRes"></div></section>
+        <section class="panel" id="cfPanVaso" hidden><div class="panel-title">NÍVEL FÍSICO · LG × LT</div><div class="panel-body cf-dyn" id="cfVaso"></div></section>
+        <section class="panel" id="cfPanCmp" hidden><div class="panel-title"><div class="cf-tit"><span>COMPARAÇÃO DAS FAIXAS</span><button type="button" class="cf-x" data-fecha="cfPanCmp" aria-label="Fechar">×</button></div></div><div class="panel-body"><div id="cfGraf" class="cf-dyn"></div><div id="cfTab" class="cf-dyn"></div></div></section>
+        <section class="panel" id="cfPanMem" hidden><div class="panel-title"><div class="cf-tit"><span>MEMÓRIA DE CÁLCULO</span><button type="button" class="cf-x" data-fecha="cfPanMem" aria-label="Fechar">×</button></div></div><div class="panel-body cf-dyn" id="cfMemoria"></div></section>
+        <section class="panel"><div class="panel-title">VERIFICAÇÕES DE SEGURANÇA</div><div class="panel-body" id="cfChk">
+          <label class="cf-chk"><input type="checkbox"><span>LG com indicação confiável.</span></label>
+          <label class="cf-chk"><input type="checkbox"><span>Referências de 0% e 100% conferidas.</span></label>
+          <label class="cf-chk"><input type="checkbox"><span>Linhas de impulso desobstruídas.</span></label>
+          <label class="cf-chk"><input type="checkbox"><span>Selagens completas e estabilizadas, quando aplicável.</span></label>
+          <label class="cf-chk"><input type="checkbox"><span>Ausência de ar nas linhas preenchidas com líquido.</span></label>
+          <label class="cf-chk"><input type="checkbox"><span>Densidade do produto confirmada.</span></label>
+          <label class="cf-chk"><input type="checkbox"><span>Span de projeto conferido.</span></label>
+          <label class="cf-chk"><input type="checkbox"><span>Processo estabilizado.</span></label>
+          <label class="cf-chk"><input type="checkbox"><span>Desvio constante confirmado em mais de um ponto.</span></label>
+          <label class="cf-chk"><input type="checkbox"><span>Limites físicos do sensor conferidos.</span></label>
+          <label class="cf-chk"><input type="checkbox"><span>Procedimento de intervenção e autorização operacional verificados.</span></label>
+          <div class="cf-nota">A conclusão do checklist não substitui a autorização da unidade nem a validação técnica do instrumento. Este aplicativo não se comunica com o transmissor nem grava parâmetros nele.</div>
+        </div></section>
+        <section class="panel"><div class="panel-title">OBSERVAÇÕES</div><div class="panel-body"><textarea class="cf-obs" id="cfObs" aria-label="Observações" placeholder="Anote aqui o que foi observado em campo. Entra no relatório."></textarea></div></section>
+      </div>
+    </div>
+  </main>
   <section class="arr-strip bottom-arr"><div class="arr-caption"><strong>ARRANJOS DISPONÍVEIS</strong><span>Clique para mudar o tipo de instalação e a lógica do cálculo</span></div><div class="arrs" id="arrs"></div><div class="saved" id="saved"></div></section>
+</div>
+
+<div class="cf-modal" id="cfHelp" hidden role="dialog" aria-modal="true" aria-labelledby="cfHelpT">
+  <div class="cf-modal-box">
+    <div class="cf-modal-hd"><h3 id="cfHelpT">O QUE É CORRER FAIXA?</h3><button type="button" id="cfHelpX" aria-label="Fechar">×</button></div>
+    <div class="cf-modal-bd">
+      <h4>O que é LRV?</h4><p>É o valor de pressão diferencial, em mmH₂O, que corresponde a 0% da medição (4 mA).</p>
+      <h4>O que é URV?</h4><p>É o valor de pressão diferencial, em mmH₂O, que corresponde a 100% da medição (20 mA).</p>
+      <h4>O que é span?</h4><p>É a amplitude da faixa: URV menos LRV. Fica em mmH₂O e não deve ser confundido com a altura física, em milímetros, entre o 0% e o 100% do LT.</p>
+      <h4>O que significa correr faixa?</h4><p>É deslocar o LRV e o URV pelo mesmo valor, mantendo o span, para compensar um desvio constante entre a indicação do LT e o nível de referência. Só vale depois de a causa do desvio ter sido identificada.</p>
+      <h4>Correr faixa e Zero Trim</h4><p>O zero trim ajusta a leitura de pressão (PV) do sensor, normalmente com pressão diferencial zero aplicada. Correr faixa não mexe no sensor: muda só a escala (LRV e URV) que converte a PV em porcentagem e em mA.</p>
+      <h4>Deslocamento de zero e erro de span</h4><p>No deslocamento de zero o desvio é o mesmo em todos os níveis. No erro de span o desvio muda conforme o nível. Correr faixa só compensa o primeiro caso, por isso existe o diagnóstico em dois pontos.</p>
+      <h4>Quando usar a porcentagem do LG</h4><p>Quando o visor de nível tem escala percentual confiável, com o 0% e o 100% conferidos.</p>
+      <h4>Quando usar a trena</h4><p>Quando o LG não tem escala percentual, ou quando você quer conferir fisicamente a altura do produto. Informe a altura real do 0% ao 100% do LT, em milímetros.</p>
+      <h4>Quando não correr faixa</h4><p>Quando a causa do desvio não foi identificada (selagem, ar na linha, densidade, linha obstruída, calibração); quando o desvio não é constante; quando o transmissor tem saída com raiz quadrada ou não linear; e sem a autorização operacional da unidade.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cf-modal" id="cfRel" hidden role="dialog" aria-modal="true" aria-labelledby="cfRelT">
+  <div class="cf-modal-box paper">
+    <div class="cf-modal-hd"><h3 id="cfRelT">RELATÓRIO</h3><div class="bt"><button type="button" class="pri" id="cfRelPrint">IMPRIMIR OU SALVAR PDF</button><button type="button" id="cfRelX">FECHAR</button></div></div>
+    <div id="cfRelDoc" class="cf-dyn"></div>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -485,6 +715,478 @@ es:{
 "Desvio estimado em relação ao LG (leitura visual).":"Desviación estimada respecto al LG (lectura visual)."
 }
 };
+/* textos novos da ferramenta Correr faixa – LT (EN e ES), somados às tabelas acima */
+var TRCF = {
+"en": {
+"RÉGUA DE NÍVEL": "LEVEL RULER",
+"Cálculo pelas cotas do vaso": "Calculation from the vessel dimensions",
+"CORRER FAIXA – LT": "SHIFT RANGE – LT",
+"Correção de deslocamento da faixa": "Range offset correction",
+"Ferramenta": "Tool",
+"Correção de deslocamento da faixa de medição com preservação do span.": "Correction of the measuring range offset while preserving the span.",
+"O QUE É CORRER FAIXA?": "WHAT IS SHIFTING THE RANGE?",
+"Correr faixa corrige um deslocamento constante da indicação. Uma única leitura permite calcular uma correção teórica, mas não comprova a causa do desvio. Investigue possíveis falhas de instalação, selagem, densidade, processo e calibração antes de alterar o transmissor.": "Shifting the range corrects a constant offset in the indication. A single reading lets you calculate a theoretical correction, but it does not prove the cause of the deviation. Investigate possible installation, sealing, density, process and calibration faults before changing the transmitter.",
+"MODALIDADE DE CÁLCULO": "CALCULATION METHOD",
+"Por porcentagem": "By percentage",
+"do LG e do LT": "of the LG and the LT",
+"Medição com trena": "Tape measurement",
+"altura física do produto": "physical product height",
+"PV da Trex": "PV from the Trex",
+"pressão diferencial atual": "current differential pressure",
+"Diagnóstico": "Diagnosis",
+"desvio em dois pontos": "deviation at two points",
+"DADOS DO TRANSMISSOR": "TRANSMITTER DATA",
+"TAG do instrumento": "Instrument TAG",
+"Nome do instrumentista": "Technician name",
+"Saída do transmissor": "Transmitter output",
+"Linear (nível)": "Linear (level)",
+"Raiz quadrada ou não linear": "Square root or non-linear",
+"Vale para saída linear e faixa crescente (URV maior que o LRV).": "Valid for a linear output and a rising range (URV greater than LRV).",
+"LRV atual": "Current LRV",
+"URV atual": "Current URV",
+"Span atual": "Current span",
+"calculado: URV − LRV": "calculated: URV − LRV",
+"Indicação atual do LT": "Current LT indication",
+"Pressão diferencial atual · PV da Trex": "Current differential pressure · PV from the Trex",
+"Nível de referência do LG informado em": "LG reference level entered in",
+"Porcentagem (%)": "Percentage (%)",
+"Milímetros (mm)": "Millimetres (mm)",
+"Indicação de referência do LG": "LG reference indication",
+"Altura física correspondente ao span do LT": "Physical height corresponding to the LT span",
+"Não confundir com o span de pressão em mmH₂O: aqui é a altura real, em milímetros, entre o 0% e o 100% do LT.": "Do not confuse with the pressure span in mmH₂O: this is the real height, in millimetres, between the LT 0% and 100%.",
+"Altura do produto medida com a trena": "Product height measured with the tape",
+"Medida a partir do zero do LG.": "Measured from the LG zero.",
+"Zero do LG em relação ao zero do LT": "LG zero relative to the LT zero",
+"Zeros alinhados": "Zeros aligned",
+"Zero do LG acima do zero do LT": "LG zero above the LT zero",
+"Zero do LG abaixo do zero do LT": "LG zero below the LT zero",
+"Diferença de altura entre os zeros": "Height difference between the zeros",
+"Informe o valor sem sinal: o sentido vem da escolha acima.": "Enter the value without a sign: the direction comes from the choice above.",
+"PRIMEIRO PONTO": "FIRST POINT",
+"Indicação do LG": "LG indication",
+"Indicação do LT": "LT indication",
+"SEGUNDO PONTO": "SECOND POINT",
+"Tolerância admissível": "Allowable tolerance",
+"pontos percentuais": "percentage points",
+"Defina conforme os critérios técnicos do instrumento e da instalação.": "Set it according to the technical criteria of the instrument and the installation.",
+"Os dois pontos devem ser níveis diferentes, de preferência bem separados dentro da faixa.": "The two points must be different levels, preferably well apart within the range.",
+"CALCULAR CORREÇÃO": "CALCULATE CORRECTION",
+"VER MEMÓRIA DE CÁLCULO": "VIEW CALCULATION LOG",
+"COMPARAR FAIXAS": "COMPARE RANGES",
+"COPIAR RESULTADOS": "COPY RESULTS",
+"LIMPAR CAMPOS": "CLEAR FIELDS",
+"GERAR RELATÓRIO PDF": "GENERATE PDF REPORT",
+"RESULTADO": "RESULT",
+"NÍVEL FÍSICO · LG × LT": "PHYSICAL LEVEL · LG × LT",
+"COMPARAÇÃO DAS FAIXAS": "RANGE COMPARISON",
+"MEMÓRIA DE CÁLCULO": "CALCULATION LOG",
+"VERIFICAÇÕES DE SEGURANÇA": "SAFETY CHECKS",
+"LG com indicação confiável.": "LG indication is reliable.",
+"Referências de 0% e 100% conferidas.": "0% and 100% references checked.",
+"Linhas de impulso desobstruídas.": "Impulse lines unobstructed.",
+"Selagens completas e estabilizadas, quando aplicável.": "Seals complete and stabilised, where applicable.",
+"Ausência de ar nas linhas preenchidas com líquido.": "No air in the liquid-filled lines.",
+"Densidade do produto confirmada.": "Product density confirmed.",
+"Span de projeto conferido.": "Design span checked.",
+"Processo estabilizado.": "Process stabilised.",
+"Desvio constante confirmado em mais de um ponto.": "Constant deviation confirmed at more than one point.",
+"Limites físicos do sensor conferidos.": "Sensor physical limits checked.",
+"Procedimento de intervenção e autorização operacional verificados.": "Intervention procedure and operational authorisation verified.",
+"A conclusão do checklist não substitui a autorização da unidade nem a validação técnica do instrumento. Este aplicativo não se comunica com o transmissor nem grava parâmetros nele.": "Completing the checklist does not replace the plant's authorisation or the technical validation of the instrument. This app does not communicate with the transmitter or write parameters to it.",
+"OBSERVAÇÕES": "NOTES",
+"Modalidade de cálculo": "Calculation method",
+"Unidade da referência": "Reference unit",
+"Fechar": "Close",
+"Observações": "Notes",
+"Anote aqui o que foi observado em campo. Entra no relatório.": "Write down what was observed in the field. It goes into the report.",
+"O que é LRV?": "What is LRV?",
+"É o valor de pressão diferencial, em mmH₂O, que corresponde a 0% da medição (4 mA).": "It is the differential pressure value, in mmH₂O, that corresponds to 0% of the measurement (4 mA).",
+"O que é URV?": "What is URV?",
+"É o valor de pressão diferencial, em mmH₂O, que corresponde a 100% da medição (20 mA).": "It is the differential pressure value, in mmH₂O, that corresponds to 100% of the measurement (20 mA).",
+"O que é span?": "What is span?",
+"É a amplitude da faixa: URV menos LRV. Fica em mmH₂O e não deve ser confundido com a altura física, em milímetros, entre o 0% e o 100% do LT.": "It is the width of the range: URV minus LRV. It is in mmH₂O and must not be confused with the physical height, in millimetres, between the LT 0% and 100%.",
+"O que significa correr faixa?": "What does shifting the range mean?",
+"É deslocar o LRV e o URV pelo mesmo valor, mantendo o span, para compensar um desvio constante entre a indicação do LT e o nível de referência. Só vale depois de a causa do desvio ter sido identificada.": "It means moving the LRV and the URV by the same amount, keeping the span, to compensate a constant deviation between the LT indication and the reference level. It only applies after the cause of the deviation has been identified.",
+"Correr faixa e Zero Trim": "Shifting the range and Zero Trim",
+"O zero trim ajusta a leitura de pressão (PV) do sensor, normalmente com pressão diferencial zero aplicada. Correr faixa não mexe no sensor: muda só a escala (LRV e URV) que converte a PV em porcentagem e em mA.": "Zero trim adjusts the sensor's pressure reading (PV), normally with zero differential pressure applied. Shifting the range does not touch the sensor: it only changes the scale (LRV and URV) that converts the PV into percentage and mA.",
+"Deslocamento de zero e erro de span": "Zero offset and span error",
+"No deslocamento de zero o desvio é o mesmo em todos os níveis. No erro de span o desvio muda conforme o nível. Correr faixa só compensa o primeiro caso, por isso existe o diagnóstico em dois pontos.": "With a zero offset the deviation is the same at every level. With a span error the deviation changes with the level. Shifting the range only compensates the first case, which is why the two-point diagnosis exists.",
+"Quando usar a porcentagem do LG": "When to use the LG percentage",
+"Quando o visor de nível tem escala percentual confiável, com o 0% e o 100% conferidos.": "When the level gauge has a reliable percentage scale, with 0% and 100% checked.",
+"Quando usar a trena": "When to use the tape measure",
+"Quando o LG não tem escala percentual, ou quando você quer conferir fisicamente a altura do produto. Informe a altura real do 0% ao 100% do LT, em milímetros.": "When the LG has no percentage scale, or when you want to physically check the product height. Enter the real height from the LT 0% to 100%, in millimetres.",
+"Quando não correr faixa": "When not to shift the range",
+"Quando a causa do desvio não foi identificada (selagem, ar na linha, densidade, linha obstruída, calibração); quando o desvio não é constante; quando o transmissor tem saída com raiz quadrada ou não linear; e sem a autorização operacional da unidade.": "When the cause of the deviation has not been identified (sealing, air in the line, density, blocked line, calibration); when the deviation is not constant; when the transmitter has a square-root or non-linear output; and without the plant's operational authorisation.",
+"RELATÓRIO": "REPORT",
+"IMPRIMIR OU SALVAR PDF": "PRINT OR SAVE PDF",
+"FECHAR": "CLOSE",
+"{0}: preencha o valor.": "{0}: enter a value.",
+"{0}: valor inválido.": "{0}: invalid value.",
+"A tolerância não pode ser negativa.": "The tolerance cannot be negative.",
+"Os dois pontos precisam ser níveis de referência diferentes.": "The two points must be different reference levels.",
+"Há indicação fora de 0–100%. Confira os pontos.": "There is an indication outside 0–100%. Check the points.",
+"Correr faixa só vale para transmissor com saída linear. Não use com extração de raiz quadrada ou outras relações não lineares.": "Shifting the range only applies to a transmitter with a linear output. Do not use it with square-root extraction or other non-linear relations.",
+"O URV precisa ser maior que o LRV. Span igual a zero ou negativo não é aceito nesta modalidade.": "The URV must be greater than the LRV. A zero or negative span is not accepted in this mode.",
+"A altura física do span precisa ser maior que zero.": "The physical span height must be greater than zero.",
+"A altura medida não pode ser negativa.": "The measured height cannot be negative.",
+"Informe a diferença entre os zeros sem sinal: o sentido vem da escolha acima.": "Enter the difference between the zeros without a sign: the direction comes from the choice above.",
+"A indicação do LT ({0}%) está fora de 0–100%. O cálculo segue normalmente; a corrente real depende dos limites de saída do transmissor.": "The LT indication ({0}%) is outside 0–100%. The calculation proceeds normally; the real current depends on the transmitter's output limits.",
+"O nível de referência ({0}%) está fora de 0–100%. Confira a referência.": "The reference level ({0}%) is outside 0–100%. Check the reference.",
+"DIAGNÓSTICO DE APOIO — NÃO CONCLUSIVO": "SUPPORT DIAGNOSIS — NOT CONCLUSIVE",
+"CHECKLIST CONCLUÍDO — CÁLCULO CONFERIDO": "CHECKLIST COMPLETED — CALCULATION VERIFIED",
+"SIMULAÇÃO — CORREÇÃO NÃO VALIDADA": "SIMULATION — CORRECTION NOT VALIDATED",
+"Dois pontos não comprovam defeito: este resultado só orienta a investigação.": "Two points do not prove a fault: this result only guides the investigation.",
+"Desvio 1": "Deviation 1",
+"p.p.": "pp",
+"Desvio 2": "Deviation 2",
+"DIFERENÇA DOS DESVIOS": "DIFFERENCE BETWEEN DEVIATIONS",
+"TOLERÂNCIA": "TOLERANCE",
+"SEPARAÇÃO DOS PONTOS": "SEPARATION OF THE POINTS",
+"Indicação atual": "Current indication",
+"Corrente atual": "Current output",
+"Novo LRV": "New LRV",
+"Novo URV": "New URV",
+"Novo span": "New span",
+"Indicação prevista": "Expected indication",
+"Corrente prevista": "Expected current",
+"FAIXA ATUAL": "CURRENT RANGE",
+"FAIXA CALCULADA": "CALCULATED RANGE",
+"DESLOCAMENTO DA FAIXA": "RANGE SHIFT",
+"DESVIO (LT − LG)": "DEVIATION (LT − LG)",
+"indicação × referência": "indication × reference",
+"PRESERVADO": "PRESERVED",
+"ALTERADO": "CHANGED",
+"Passo {0} — {1}": "Step {0} — {1}",
+"DESVIO": "DEVIATION",
+"CORREÇÃO": "CORRECTION",
+"NOVO LRV": "NEW LRV",
+"NOVO URV": "NEW URV",
+"NOVO SPAN": "NEW SPAN",
+"LT ATUAL": "CURRENT LT",
+"Calcular o desvio do primeiro ponto.": "Calculate the deviation of the first point.",
+"Calcular o desvio do segundo ponto.": "Calculate the deviation of the second point.",
+"Calcular a diferença dos desvios.": "Calculate the difference between the deviations.",
+"Comparar com a tolerância informada.": "Compare with the tolerance entered.",
+"Corrigir a altura medida pela diferença entre os zeros.": "Correct the measured height by the difference between the zeros.",
+"ALTURA CORRIGIDA": "CORRECTED HEIGHT",
+"ALTURA MEDIDA A PARTIR DO ZERO DO LG": "HEIGHT MEASURED FROM THE LG ZERO",
+"DIFERENÇA ASSINADA ENTRE OS ZEROS": "SIGNED DIFFERENCE BETWEEN THE ZEROS",
+"Calcular o nível de referência.": "Calculate the reference level.",
+"NÍVEL DE REFERÊNCIA (%)": "REFERENCE LEVEL (%)",
+"SPAN FÍSICO": "PHYSICAL SPAN",
+"Calcular o span.": "Calculate the span.",
+"Calcular a indicação atual do LT.": "Calculate the current LT indication.",
+"Calcular o desvio.": "Calculate the deviation.",
+"Calcular o novo LRV.": "Calculate the new LRV.",
+"Calcular o novo URV.": "Calculate the new URV.",
+"Calcular a correção.": "Calculate the correction.",
+"Confirmar o span.": "Confirm the span.",
+"Calcular a indicação prevista e a corrente.": "Calculate the expected indication and current.",
+"PV DA TREX": "PV FROM THE TREX",
+"INDICAÇÃO PREVISTA": "EXPECTED INDICATION",
+"CORRENTE ANTERIOR": "PREVIOUS CURRENT",
+"CORRENTE PREVISTA": "EXPECTED CURRENT",
+"Porcentagem": "Percentage",
+"Altura (mm)": "Height (mm)",
+"Pressão anterior": "Previous pressure",
+"Pressão calculada": "Calculated pressure",
+"Corrente (mA)": "Current (mA)",
+"Pressões em mmH₂O. A altura é contada a partir do zero do LT e só aparece quando a altura física do span foi informada.": "Pressures in mmH₂O. The height is counted from the LT zero and only appears when the physical span height has been entered.",
+"Faixa atual e faixa calculada na mesma escala de pressão": "Current range and calculated range on the same pressure scale",
+"Vaso com a régua do LG e as referências do LT": "Vessel with the LG ruler and the LT references",
+"Informe a altura física do span e a altura medida para ver o desenho.": "Enter the physical span height and the measured height to see the drawing.",
+"NÍVEL DE REFERÊNCIA": "REFERENCE LEVEL",
+"do 0% ao 100% do LT": "from the LT 0% to 100%",
+"DIFERENÇA ENTRE OS ZEROS": "DIFFERENCE BETWEEN ZEROS",
+"mm · LG acima = positivo": "mm · LG above = positive",
+"Ponto 1 · LG (%)": "Point 1 · LG (%)",
+"Ponto 1 · LT (%)": "Point 1 · LT (%)",
+"Ponto 2 · LG (%)": "Point 2 · LG (%)",
+"Ponto 2 · LT (%)": "Point 2 · LT (%)",
+"Tolerância admissível (pontos percentuais)": "Allowable tolerance (percentage points)",
+"PV atual (mmH₂O)": "Current PV (mmH₂O)",
+"Indicação atual do LT (%)": "Current LT indication (%)",
+"Altura física correspondente ao span do LT (mm)": "Physical height corresponding to the LT span (mm)",
+"Altura do produto medida com a trena (mm)": "Product height measured with the tape (mm)",
+"Diferença entre os zeros (LG acima = positivo)": "Difference between the zeros (LG above = positive)",
+"Indicação de referência do LG (%)": "LG reference indication (%)",
+"Diferença de altura entre os zeros (mm)": "Height difference between the zeros (mm)",
+"LRV anterior → calculado": "Previous → calculated LRV",
+"URV anterior → calculado": "Previous → calculated URV",
+"Span anterior → calculado": "Previous → calculated span",
+"preservado": "preserved",
+"Desvio encontrado": "Deviation found",
+"Valor da correção": "Correction value",
+"Indicação atual → prevista": "Current → expected indication",
+"Corrente anterior → prevista": "Previous → expected current",
+"Instrumentista": "Technician",
+"Modalidade": "Method",
+"Data e horário": "Date and time",
+"RELATÓRIO · CORRER FAIXA – LT": "REPORT · SHIFT RANGE – LT",
+"Identificação": "Identification",
+"Dados de entrada": "Input data",
+"Resultado": "Result",
+"Tabela de calibração": "Calibration table",
+"Relatório gerado pelo aplicativo Régua de Nível, ferramenta Correr faixa – LT.": "Report generated by the Level Ruler app, Shift Range – LT tool.",
+"Preencha os dados do transmissor para calcular.": "Fill in the transmitter data to calculate.",
+"Resultados copiados": "Results copied",
+"Limpar todos os campos desta ferramenta?": "Clear all fields of this tool?",
+"Campos limpos": "Fields cleared",
+"Desvio constante nos pontos verificados. Existe indicação de possível deslocamento de zero. Verifique as condições da instalação antes de correr faixa.": "Constant deviation at the points checked. There is an indication of a possible zero offset. Check the installation conditions before shifting the range.",
+"Desvio variável. Possível erro de span, densidade, referência ou condição de instalação. Não compensar somente com deslocamento de faixa.": "Variable deviation. Possible span, density, reference or installation error. Do not compensate with a range shift alone.",
+"Indicações compatíveis nos pontos verificados.": "Indications are consistent at the points checked.",
+"RESULTADO: SPAN PRESERVADO.": "RESULT: SPAN PRESERVED.",
+"RESULTADO: SPAN ALTERADO. Verifique o cálculo.": "RESULT: SPAN CHANGED. Check the calculation.",
+"DIAGNOSTICAR DESVIO": "DIAGNOSE DEVIATION",
+"O diagnóstico com dois pontos orienta a investigação e não substitui a verificação da instalação.": "The two-point diagnosis guides the investigation and does not replace checking the installation.",
+"A conclusão do checklist não substitui a autorização da unidade nem a validação técnica do instrumento.": "Completing the checklist does not replace the plant's authorisation or the technical validation of the instrument.",
+"Conclua as verificações de segurança abaixo antes de tratar este resultado como conferido.": "Complete the safety checks below before treating this result as verified.",
+"DIAGNÓSTICO": "DIAGNOSIS",
+"Não foi possível copiar neste aparelho": "Could not copy on this device",
+"Por porcentagem do LG e LT": "By LG and LT percentage",
+"Por medição física com trena": "By physical measurement with a tape",
+"Pela pressão diferencial atual (PV da Trex)": "By the current differential pressure (Trex PV)",
+"Diagnóstico de desvio em dois pontos": "Two-point deviation diagnosis",
+"LT igual ao LG: não existe desvio naquele ponto.": "LT equals LG: there is no deviation at that point.",
+"LT indicando acima do LG: o valor absoluto da correção é somado ao LRV e ao URV.": "LT indicating above the LG: the absolute value of the correction is added to the LRV and the URV.",
+"LT indicando abaixo do LG: o valor absoluto da correção é subtraído do LRV e do URV.": "LT indicating below the LG: the absolute value of the correction is subtracted from the LRV and the URV."
+},
+"es": {
+"RÉGUA DE NÍVEL": "REGLA DE NIVEL",
+"Cálculo pelas cotas do vaso": "Cálculo por las cotas del recipiente",
+"CORRER FAIXA – LT": "DESPLAZAR RANGO – LT",
+"Correção de deslocamento da faixa": "Corrección del desplazamiento del rango",
+"Ferramenta": "Herramienta",
+"Correção de deslocamento da faixa de medição com preservação do span.": "Corrección del desplazamiento del rango de medición preservando el span.",
+"O QUE É CORRER FAIXA?": "¿QUÉ ES DESPLAZAR EL RANGO?",
+"Correr faixa corrige um deslocamento constante da indicação. Uma única leitura permite calcular uma correção teórica, mas não comprova a causa do desvio. Investigue possíveis falhas de instalação, selagem, densidade, processo e calibração antes de alterar o transmissor.": "Desplazar el rango corrige un desplazamiento constante de la indicación. Una sola lectura permite calcular una corrección teórica, pero no comprueba la causa de la desviación. Investigue posibles fallas de instalación, sellado, densidad, proceso y calibración antes de modificar el transmisor.",
+"MODALIDADE DE CÁLCULO": "MODALIDAD DE CÁLCULO",
+"Por porcentagem": "Por porcentaje",
+"do LG e do LT": "del LG y del LT",
+"Medição com trena": "Medición con cinta métrica",
+"altura física do produto": "altura física del producto",
+"PV da Trex": "PV del Trex",
+"pressão diferencial atual": "presión diferencial actual",
+"Diagnóstico": "Diagnóstico",
+"desvio em dois pontos": "desviación en dos puntos",
+"DADOS DO TRANSMISSOR": "DATOS DEL TRANSMISOR",
+"TAG do instrumento": "TAG del instrumento",
+"Nome do instrumentista": "Nombre del instrumentista",
+"Saída do transmissor": "Salida del transmisor",
+"Linear (nível)": "Lineal (nivel)",
+"Raiz quadrada ou não linear": "Raíz cuadrada o no lineal",
+"Vale para saída linear e faixa crescente (URV maior que o LRV).": "Vale para salida lineal y rango creciente (URV mayor que el LRV).",
+"LRV atual": "LRV actual",
+"URV atual": "URV actual",
+"Span atual": "Span actual",
+"calculado: URV − LRV": "calculado: URV − LRV",
+"Indicação atual do LT": "Indicación actual del LT",
+"Pressão diferencial atual · PV da Trex": "Presión diferencial actual · PV del Trex",
+"Nível de referência do LG informado em": "Nivel de referencia del LG informado en",
+"Porcentagem (%)": "Porcentaje (%)",
+"Milímetros (mm)": "Milímetros (mm)",
+"Indicação de referência do LG": "Indicación de referencia del LG",
+"Altura física correspondente ao span do LT": "Altura física correspondiente al span del LT",
+"Não confundir com o span de pressão em mmH₂O: aqui é a altura real, em milímetros, entre o 0% e o 100% do LT.": "No confundir con el span de presión en mmH₂O: aquí es la altura real, en milímetros, entre el 0% y el 100% del LT.",
+"Altura do produto medida com a trena": "Altura del producto medida con la cinta métrica",
+"Medida a partir do zero do LG.": "Medida desde el cero del LG.",
+"Zero do LG em relação ao zero do LT": "Cero del LG respecto al cero del LT",
+"Zeros alinhados": "Ceros alineados",
+"Zero do LG acima do zero do LT": "Cero del LG por encima del cero del LT",
+"Zero do LG abaixo do zero do LT": "Cero del LG por debajo del cero del LT",
+"Diferença de altura entre os zeros": "Diferencia de altura entre los ceros",
+"Informe o valor sem sinal: o sentido vem da escolha acima.": "Ingrese el valor sin signo: el sentido viene de la opción de arriba.",
+"PRIMEIRO PONTO": "PRIMER PUNTO",
+"Indicação do LG": "Indicación del LG",
+"Indicação do LT": "Indicación del LT",
+"SEGUNDO PONTO": "SEGUNDO PUNTO",
+"Tolerância admissível": "Tolerancia admisible",
+"pontos percentuais": "puntos porcentuales",
+"Defina conforme os critérios técnicos do instrumento e da instalação.": "Defínala según los criterios técnicos del instrumento y de la instalación.",
+"Os dois pontos devem ser níveis diferentes, de preferência bem separados dentro da faixa.": "Los dos puntos deben ser niveles distintos, de preferencia bien separados dentro del rango.",
+"CALCULAR CORREÇÃO": "CALCULAR CORRECCIÓN",
+"VER MEMÓRIA DE CÁLCULO": "VER MEMORIA DE CÁLCULO",
+"COMPARAR FAIXAS": "COMPARAR RANGOS",
+"COPIAR RESULTADOS": "COPIAR RESULTADOS",
+"LIMPAR CAMPOS": "LIMPIAR CAMPOS",
+"GERAR RELATÓRIO PDF": "GENERAR INFORME PDF",
+"RESULTADO": "RESULTADO",
+"NÍVEL FÍSICO · LG × LT": "NIVEL FÍSICO · LG × LT",
+"COMPARAÇÃO DAS FAIXAS": "COMPARACIÓN DE RANGOS",
+"MEMÓRIA DE CÁLCULO": "MEMORIA DE CÁLCULO",
+"VERIFICAÇÕES DE SEGURANÇA": "VERIFICACIONES DE SEGURIDAD",
+"LG com indicação confiável.": "LG con indicación confiable.",
+"Referências de 0% e 100% conferidas.": "Referencias de 0% y 100% verificadas.",
+"Linhas de impulso desobstruídas.": "Líneas de impulso despejadas.",
+"Selagens completas e estabilizadas, quando aplicável.": "Sellados completos y estabilizados, cuando corresponda.",
+"Ausência de ar nas linhas preenchidas com líquido.": "Ausencia de aire en las líneas llenas de líquido.",
+"Densidade do produto confirmada.": "Densidad del producto confirmada.",
+"Span de projeto conferido.": "Span de proyecto verificado.",
+"Processo estabilizado.": "Proceso estabilizado.",
+"Desvio constante confirmado em mais de um ponto.": "Desviación constante confirmada en más de un punto.",
+"Limites físicos do sensor conferidos.": "Límites físicos del sensor verificados.",
+"Procedimento de intervenção e autorização operacional verificados.": "Procedimiento de intervención y autorización operativa verificados.",
+"A conclusão do checklist não substitui a autorização da unidade nem a validação técnica do instrumento. Este aplicativo não se comunica com o transmissor nem grava parâmetros nele.": "Completar la lista de verificación no sustituye la autorización de la unidad ni la validación técnica del instrumento. Esta aplicación no se comunica con el transmisor ni escribe parámetros en él.",
+"OBSERVAÇÕES": "OBSERVACIONES",
+"Modalidade de cálculo": "Modalidad de cálculo",
+"Unidade da referência": "Unidad de la referencia",
+"Fechar": "Cerrar",
+"Observações": "Observaciones",
+"Anote aqui o que foi observado em campo. Entra no relatório.": "Anote aquí lo observado en campo. Entra en el informe.",
+"O que é LRV?": "¿Qué es el LRV?",
+"É o valor de pressão diferencial, em mmH₂O, que corresponde a 0% da medição (4 mA).": "Es el valor de presión diferencial, en mmH₂O, que corresponde al 0% de la medición (4 mA).",
+"O que é URV?": "¿Qué es el URV?",
+"É o valor de pressão diferencial, em mmH₂O, que corresponde a 100% da medição (20 mA).": "Es el valor de presión diferencial, en mmH₂O, que corresponde al 100% de la medición (20 mA).",
+"O que é span?": "¿Qué es el span?",
+"É a amplitude da faixa: URV menos LRV. Fica em mmH₂O e não deve ser confundido com a altura física, em milímetros, entre o 0% e o 100% do LT.": "Es la amplitud del rango: URV menos LRV. Está en mmH₂O y no debe confundirse con la altura física, en milímetros, entre el 0% y el 100% del LT.",
+"O que significa correr faixa?": "¿Qué significa desplazar el rango?",
+"É deslocar o LRV e o URV pelo mesmo valor, mantendo o span, para compensar um desvio constante entre a indicação do LT e o nível de referência. Só vale depois de a causa do desvio ter sido identificada.": "Es desplazar el LRV y el URV en el mismo valor, manteniendo el span, para compensar una desviación constante entre la indicación del LT y el nivel de referencia. Solo corresponde después de identificar la causa de la desviación.",
+"Correr faixa e Zero Trim": "Desplazar el rango y Zero Trim",
+"O zero trim ajusta a leitura de pressão (PV) do sensor, normalmente com pressão diferencial zero aplicada. Correr faixa não mexe no sensor: muda só a escala (LRV e URV) que converte a PV em porcentagem e em mA.": "El zero trim ajusta la lectura de presión (PV) del sensor, normalmente con presión diferencial cero aplicada. Desplazar el rango no toca el sensor: solo cambia la escala (LRV y URV) que convierte la PV en porcentaje y en mA.",
+"Deslocamento de zero e erro de span": "Desplazamiento de cero y error de span",
+"No deslocamento de zero o desvio é o mesmo em todos os níveis. No erro de span o desvio muda conforme o nível. Correr faixa só compensa o primeiro caso, por isso existe o diagnóstico em dois pontos.": "En el desplazamiento de cero la desviación es la misma en todos los niveles. En el error de span la desviación cambia según el nivel. Desplazar el rango solo compensa el primer caso, por eso existe el diagnóstico en dos puntos.",
+"Quando usar a porcentagem do LG": "Cuándo usar el porcentaje del LG",
+"Quando o visor de nível tem escala percentual confiável, com o 0% e o 100% conferidos.": "Cuando el visor de nivel tiene una escala porcentual confiable, con el 0% y el 100% verificados.",
+"Quando usar a trena": "Cuándo usar la cinta métrica",
+"Quando o LG não tem escala percentual, ou quando você quer conferir fisicamente a altura do produto. Informe a altura real do 0% ao 100% do LT, em milímetros.": "Cuando el LG no tiene escala porcentual, o cuando quiere verificar físicamente la altura del producto. Ingrese la altura real del 0% al 100% del LT, en milímetros.",
+"Quando não correr faixa": "Cuándo no desplazar el rango",
+"Quando a causa do desvio não foi identificada (selagem, ar na linha, densidade, linha obstruída, calibração); quando o desvio não é constante; quando o transmissor tem saída com raiz quadrada ou não linear; e sem a autorização operacional da unidade.": "Cuando no se identificó la causa de la desviación (sellado, aire en la línea, densidad, línea obstruida, calibración); cuando la desviación no es constante; cuando el transmisor tiene salida con raíz cuadrada o no lineal; y sin la autorización operativa de la unidad.",
+"RELATÓRIO": "INFORME",
+"IMPRIMIR OU SALVAR PDF": "IMPRIMIR O GUARDAR PDF",
+"FECHAR": "CERRAR",
+"{0}: preencha o valor.": "{0}: complete el valor.",
+"{0}: valor inválido.": "{0}: valor inválido.",
+"A tolerância não pode ser negativa.": "La tolerancia no puede ser negativa.",
+"Os dois pontos precisam ser níveis de referência diferentes.": "Los dos puntos deben ser niveles de referencia distintos.",
+"Há indicação fora de 0–100%. Confira os pontos.": "Hay una indicación fuera de 0–100%. Verifique los puntos.",
+"Correr faixa só vale para transmissor com saída linear. Não use com extração de raiz quadrada ou outras relações não lineares.": "Desplazar el rango solo vale para transmisor con salida lineal. No lo use con extracción de raíz cuadrada ni otras relaciones no lineales.",
+"O URV precisa ser maior que o LRV. Span igual a zero ou negativo não é aceito nesta modalidade.": "El URV debe ser mayor que el LRV. Un span igual a cero o negativo no se acepta en esta modalidad.",
+"A altura física do span precisa ser maior que zero.": "La altura física del span debe ser mayor que cero.",
+"A altura medida não pode ser negativa.": "La altura medida no puede ser negativa.",
+"Informe a diferença entre os zeros sem sinal: o sentido vem da escolha acima.": "Ingrese la diferencia entre los ceros sin signo: el sentido viene de la opción de arriba.",
+"A indicação do LT ({0}%) está fora de 0–100%. O cálculo segue normalmente; a corrente real depende dos limites de saída do transmissor.": "La indicación del LT ({0}%) está fuera de 0–100%. El cálculo sigue normalmente; la corriente real depende de los límites de salida del transmisor.",
+"O nível de referência ({0}%) está fora de 0–100%. Confira a referência.": "El nivel de referencia ({0}%) está fuera de 0–100%. Verifique la referencia.",
+"DIAGNÓSTICO DE APOIO — NÃO CONCLUSIVO": "DIAGNÓSTICO DE APOYO — NO CONCLUYENTE",
+"CHECKLIST CONCLUÍDO — CÁLCULO CONFERIDO": "LISTA COMPLETADA — CÁLCULO VERIFICADO",
+"SIMULAÇÃO — CORREÇÃO NÃO VALIDADA": "SIMULACIÓN — CORRECCIÓN NO VALIDADA",
+"Dois pontos não comprovam defeito: este resultado só orienta a investigação.": "Dos puntos no comprueban una falla: este resultado solo orienta la investigación.",
+"Desvio 1": "Desviación 1",
+"p.p.": "p.p.",
+"Desvio 2": "Desviación 2",
+"DIFERENÇA DOS DESVIOS": "DIFERENCIA DE LAS DESVIACIONES",
+"TOLERÂNCIA": "TOLERANCIA",
+"SEPARAÇÃO DOS PONTOS": "SEPARACIÓN DE LOS PUNTOS",
+"Indicação atual": "Indicación actual",
+"Corrente atual": "Corriente actual",
+"Novo LRV": "Nuevo LRV",
+"Novo URV": "Nuevo URV",
+"Novo span": "Nuevo span",
+"Indicação prevista": "Indicación prevista",
+"Corrente prevista": "Corriente prevista",
+"FAIXA ATUAL": "RANGO ACTUAL",
+"FAIXA CALCULADA": "RANGO CALCULADO",
+"DESLOCAMENTO DA FAIXA": "DESPLAZAMIENTO DEL RANGO",
+"DESVIO (LT − LG)": "DESVIACIÓN (LT − LG)",
+"indicação × referência": "indicación × referencia",
+"PRESERVADO": "PRESERVADO",
+"ALTERADO": "ALTERADO",
+"Passo {0} — {1}": "Paso {0} — {1}",
+"DESVIO": "DESVIACIÓN",
+"CORREÇÃO": "CORRECCIÓN",
+"NOVO LRV": "NUEVO LRV",
+"NOVO URV": "NUEVO URV",
+"NOVO SPAN": "NUEVO SPAN",
+"LT ATUAL": "LT ACTUAL",
+"Calcular o desvio do primeiro ponto.": "Calcular la desviación del primer punto.",
+"Calcular o desvio do segundo ponto.": "Calcular la desviación del segundo punto.",
+"Calcular a diferença dos desvios.": "Calcular la diferencia de las desviaciones.",
+"Comparar com a tolerância informada.": "Comparar con la tolerancia informada.",
+"Corrigir a altura medida pela diferença entre os zeros.": "Corregir la altura medida por la diferencia entre los ceros.",
+"ALTURA CORRIGIDA": "ALTURA CORREGIDA",
+"ALTURA MEDIDA A PARTIR DO ZERO DO LG": "ALTURA MEDIDA DESDE EL CERO DEL LG",
+"DIFERENÇA ASSINADA ENTRE OS ZEROS": "DIFERENCIA CON SIGNO ENTRE LOS CEROS",
+"Calcular o nível de referência.": "Calcular el nivel de referencia.",
+"NÍVEL DE REFERÊNCIA (%)": "NIVEL DE REFERENCIA (%)",
+"SPAN FÍSICO": "SPAN FÍSICO",
+"Calcular o span.": "Calcular el span.",
+"Calcular a indicação atual do LT.": "Calcular la indicación actual del LT.",
+"Calcular o desvio.": "Calcular la desviación.",
+"Calcular o novo LRV.": "Calcular el nuevo LRV.",
+"Calcular o novo URV.": "Calcular el nuevo URV.",
+"Calcular a correção.": "Calcular la corrección.",
+"Confirmar o span.": "Confirmar el span.",
+"Calcular a indicação prevista e a corrente.": "Calcular la indicación prevista y la corriente.",
+"PV DA TREX": "PV DEL TREX",
+"INDICAÇÃO PREVISTA": "INDICACIÓN PREVISTA",
+"CORRENTE ANTERIOR": "CORRIENTE ANTERIOR",
+"CORRENTE PREVISTA": "CORRIENTE PREVISTA",
+"Porcentagem": "Porcentaje",
+"Altura (mm)": "Altura (mm)",
+"Pressão anterior": "Presión anterior",
+"Pressão calculada": "Presión calculada",
+"Corrente (mA)": "Corriente (mA)",
+"Pressões em mmH₂O. A altura é contada a partir do zero do LT e só aparece quando a altura física do span foi informada.": "Presiones en mmH₂O. La altura se cuenta desde el cero del LT y solo aparece cuando se informó la altura física del span.",
+"Faixa atual e faixa calculada na mesma escala de pressão": "Rango actual y rango calculado en la misma escala de presión",
+"Vaso com a régua do LG e as referências do LT": "Recipiente con la regla del LG y las referencias del LT",
+"Informe a altura física do span e a altura medida para ver o desenho.": "Ingrese la altura física del span y la altura medida para ver el dibujo.",
+"NÍVEL DE REFERÊNCIA": "NIVEL DE REFERENCIA",
+"do 0% ao 100% do LT": "del 0% al 100% del LT",
+"DIFERENÇA ENTRE OS ZEROS": "DIFERENCIA ENTRE LOS CEROS",
+"mm · LG acima = positivo": "mm · LG por encima = positivo",
+"Ponto 1 · LG (%)": "Punto 1 · LG (%)",
+"Ponto 1 · LT (%)": "Punto 1 · LT (%)",
+"Ponto 2 · LG (%)": "Punto 2 · LG (%)",
+"Ponto 2 · LT (%)": "Punto 2 · LT (%)",
+"Tolerância admissível (pontos percentuais)": "Tolerancia admisible (puntos porcentuales)",
+"PV atual (mmH₂O)": "PV actual (mmH₂O)",
+"Indicação atual do LT (%)": "Indicación actual del LT (%)",
+"Altura física correspondente ao span do LT (mm)": "Altura física correspondiente al span del LT (mm)",
+"Altura do produto medida com a trena (mm)": "Altura del producto medida con la cinta métrica (mm)",
+"Diferença entre os zeros (LG acima = positivo)": "Diferencia entre los ceros (LG por encima = positivo)",
+"Indicação de referência do LG (%)": "Indicación de referencia del LG (%)",
+"Diferença de altura entre os zeros (mm)": "Diferencia de altura entre los ceros (mm)",
+"LRV anterior → calculado": "LRV anterior → calculado",
+"URV anterior → calculado": "URV anterior → calculado",
+"Span anterior → calculado": "Span anterior → calculado",
+"preservado": "preservado",
+"Desvio encontrado": "Desviación encontrada",
+"Valor da correção": "Valor de la corrección",
+"Indicação atual → prevista": "Indicación actual → prevista",
+"Corrente anterior → prevista": "Corriente anterior → prevista",
+"Instrumentista": "Instrumentista",
+"Modalidade": "Modalidad",
+"Data e horário": "Fecha y hora",
+"RELATÓRIO · CORRER FAIXA – LT": "INFORME · DESPLAZAR RANGO – LT",
+"Identificação": "Identificación",
+"Dados de entrada": "Datos de entrada",
+"Resultado": "Resultado",
+"Tabela de calibração": "Tabla de calibración",
+"Relatório gerado pelo aplicativo Régua de Nível, ferramenta Correr faixa – LT.": "Informe generado por la aplicación Regla de Nivel, herramienta Desplazar rango – LT.",
+"Preencha os dados do transmissor para calcular.": "Complete los datos del transmisor para calcular.",
+"Resultados copiados": "Resultados copiados",
+"Limpar todos os campos desta ferramenta?": "¿Limpiar todos los campos de esta herramienta?",
+"Campos limpos": "Campos limpiados",
+"Desvio constante nos pontos verificados. Existe indicação de possível deslocamento de zero. Verifique as condições da instalação antes de correr faixa.": "Desviación constante en los puntos verificados. Hay indicio de un posible desplazamiento de cero. Verifique las condiciones de la instalación antes de desplazar el rango.",
+"Desvio variável. Possível erro de span, densidade, referência ou condição de instalação. Não compensar somente com deslocamento de faixa.": "Desviación variable. Posible error de span, densidad, referencia o condición de instalación. No compensar solo con desplazamiento de rango.",
+"Indicações compatíveis nos pontos verificados.": "Indicaciones compatibles en los puntos verificados.",
+"RESULTADO: SPAN PRESERVADO.": "RESULTADO: SPAN PRESERVADO.",
+"RESULTADO: SPAN ALTERADO. Verifique o cálculo.": "RESULTADO: SPAN ALTERADO. Verifique el cálculo.",
+"DIAGNOSTICAR DESVIO": "DIAGNOSTICAR DESVIACIÓN",
+"O diagnóstico com dois pontos orienta a investigação e não substitui a verificação da instalação.": "El diagnóstico con dos puntos orienta la investigación y no sustituye la verificación de la instalación.",
+"A conclusão do checklist não substitui a autorização da unidade nem a validação técnica do instrumento.": "Completar la lista de verificación no sustituye la autorización de la unidad ni la validación técnica del instrumento.",
+"Conclua as verificações de segurança abaixo antes de tratar este resultado como conferido.": "Complete las verificaciones de seguridad de abajo antes de tratar este resultado como verificado.",
+"DIAGNÓSTICO": "DIAGNÓSTICO",
+"Não foi possível copiar neste aparelho": "No fue posible copiar en este dispositivo",
+"Por porcentagem do LG e LT": "Por porcentaje del LG y LT",
+"Por medição física com trena": "Por medición física con cinta métrica",
+"Pela pressão diferencial atual (PV da Trex)": "Por la presión diferencial actual (PV del Trex)",
+"Diagnóstico de desvio em dois pontos": "Diagnóstico de desviación en dos puntos",
+"LT igual ao LG: não existe desvio naquele ponto.": "LT igual al LG: no hay desviación en ese punto.",
+"LT indicando acima do LG: o valor absoluto da correção é somado ao LRV e ao URV.": "LT indicando por encima del LG: el valor absoluto de la corrección se suma al LRV y al URV.",
+"LT indicando abaixo do LG: o valor absoluto da correção é subtraído do LRV e do URV.": "LT indicando por debajo del LG: el valor absoluto de la corrección se resta del LRV y del URV."
+}
+};
+["en", "es"].forEach(function(l){ Object.keys(TRCF[l]).forEach(function(k){ TR[l][k] = TRCF[l][k]; }); });
 /* T: texto no idioma atual (português = o próprio texto). TF: o mesmo, preenchendo {0}, {1}... */
 function T(s){
   if(LANG === "pt" || !s) return s;
@@ -1371,6 +2073,613 @@ if($("vAlt")){
   });
 }
 
+/* ---------------- correr faixa · LT ----------------
+   Calculadora independente das cotas do vaso: parte da faixa atual (LRV e URV) e de uma referência (LG em %, trena ou PV da Trex).
+   Não usa nenhuma fórmula da régua de nível e não grava nada no transmissor. Cálculo com precisão total; só a tela arredonda. */
+var SEP_MIL = {pt:".", en:",", es:"."};
+var CFLOC = {pt:"pt-BR", en:"en-US", es:"es-ES"};
+var CF = {m:1, saida:"lin", refUn:"pct", zero:"alin", tentou:false, memAberta:false, cmpAberta:true};
+var CFR = null;                                     // último resultado calculado
+var CFU = "mmH₂O";
+
+/* --- formatação (padrão do idioma: no português 1.062,40) --- */
+function fmtN(n, d, trim){
+  if(!isFinite(n)) return "—";
+  var s = Math.abs(n).toFixed(d), neg = n < 0;
+  if(+s === 0) neg = false;
+  var p = s.split("."), ent = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, SEP_MIL[LANG]), f = p[1] || "";
+  if(trim) f = f.replace(/0+$/, "");
+  return (neg ? "−" : "") + ent + (f ? DEC[LANG] + f : "");
+}
+function fmtP(n){ return fmtN(n, 2, true); }        // %, pontos percentuais, mm: até 2 casas, sem zeros sobrando
+function fmtPr(n){ return fmtN(n, 2, false); }      // pressão e corrente: sempre 2 casas
+function fmtIn(n){ return fmtN(n, 6, true); }       // dado informado: como foi digitado
+function par(n){ return n < 0 ? "(" + fmtIn(n) + ")" : fmtIn(n); }
+function sgn(n, d, trim){
+  var s = fmtN(n, d, trim);
+  return (n > 0 && !/^0([.,]0*)?$/.test(s) ? "+" : "") + s;
+}
+
+/* --- leitura de número: aceita vírgula ou ponto, sinal positivo ou negativo --- */
+function cfLe(id){
+  var t = String($(id).value).replace(/[−–—]/g, "-").replace(/\s+/g, "");
+  if(t === "") return {v:NaN, vazio:true};
+  var lc = t.lastIndexOf(","), lp = t.lastIndexOf(".");
+  if(lc >= 0 && lp >= 0) t = (lc > lp) ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
+  else if(lc >= 0) t = t.replace(",", ".");
+  var ok = /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t);
+  return {v: ok ? parseFloat(t) : NaN, vazio:false};
+}
+
+/* --- cálculo --- */
+function cfCalcula(){
+  var m = CF.m, e = [], av = [], bad = [];
+  var r = {m:m, erros:e, avisos:av, ruins:bad, ok:false};
+  function get(id, nome){
+    var x = cfLe("cf" + id);
+    if(x.vazio){ e.push(TF("{0}: preencha o valor.", [T(nome)])); bad.push(id); return NaN; }
+    if(!isFinite(x.v)){ e.push(TF("{0}: valor inválido.", [T(nome)])); bad.push(id); return NaN; }
+    return x.v;
+  }
+
+  if(m === 4){
+    var l1 = get("P1LG", "Ponto 1 · LG (%)"), t1 = get("P1LT", "Ponto 1 · LT (%)"),
+        l2 = get("P2LG", "Ponto 2 · LG (%)"), t2 = get("P2LT", "Ponto 2 · LT (%)"),
+        tol = get("Tol", "Tolerância admissível (pontos percentuais)");
+    r.l1 = l1; r.t1 = t1; r.l2 = l2; r.t2 = t2; r.tol = tol;
+    if(isFinite(tol) && tol < 0){ e.push(T("A tolerância não pode ser negativa.")); bad.push("Tol"); }
+    if(isFinite(l1) && isFinite(l2) && l1 === l2){ e.push(T("Os dois pontos precisam ser níveis de referência diferentes.")); bad.push("P1LG", "P2LG"); }
+    r.d1 = t1 - l1; r.d2 = t2 - l2; r.dif = Math.abs(r.d2 - r.d1); r.sep = Math.abs(l2 - l1);
+    if(!e.length){
+      var eps = 1e-9;
+      r.diag = (Math.abs(r.d1) <= tol + eps && Math.abs(r.d2) <= tol + eps) ? "compat" : (r.dif <= tol + eps ? "zero" : "span");
+      if([l1, t1, l2, t2].some(function(x){ return x < 0 || x > 100; })) av.push(T("Há indicação fora de 0–100%. Confira os pontos."));
+      r.ok = true;
+    }
+    return r;
+  }
+
+  if(CF.saida !== "lin") e.push(T("Correr faixa só vale para transmissor com saída linear. Não use com extração de raiz quadrada ou outras relações não lineares."));
+  var LRV = get("LRV", "LRV atual"), URV = get("URV", "URV atual");
+  r.LRV = LRV; r.URV = URV; r.span = URV - LRV;
+  if(isFinite(r.span) && !(r.span > 0)){
+    e.push(T("O URV precisa ser maior que o LRV. Span igual a zero ou negativo não é aceito nesta modalidade."));
+    bad.push("LRV", "URV");
+  }
+  var spanOk = isFinite(r.span) && r.span > 0;
+  var lt = NaN, lg = NaN, pv = NaN;
+  var fisico = (m === 2) || (m === 3 && CF.refUn === "mm");
+  if(m === 1 || m === 2) lt = get("LT", "Indicação atual do LT (%)");
+  if(m === 3) pv = get("PV", "PV atual (mmH₂O)");
+  if(m === 1 || (m === 3 && CF.refUn === "pct")) lg = get("LG", "Indicação de referência do LG (%)");
+  if(fisico){
+    var fis = get("SpanFis", "Altura física correspondente ao span do LT (mm)"),
+        hm = get("AltMed", "Altura do produto medida com a trena (mm)"), dif = 0;
+    if(CF.zero !== "alin") dif = get("Dif", "Diferença de altura entre os zeros (mm)");
+    if(isFinite(fis) && !(fis > 0)){ e.push(T("A altura física do span precisa ser maior que zero.")); bad.push("SpanFis"); }
+    if(isFinite(hm) && hm < 0){ e.push(T("A altura medida não pode ser negativa.")); bad.push("AltMed"); }
+    if(isFinite(dif) && dif < 0){ e.push(T("Informe a diferença entre os zeros sem sinal: o sentido vem da escolha acima.")); bad.push("Dif"); }
+    var sinal = CF.zero === "acima" ? 1 : (CF.zero === "abaixo" ? -1 : 0);
+    r.fis = fis; r.hMed = hm; r.difS = sinal * (isFinite(dif) ? dif : 0);
+    r.hCorr = hm + r.difS;                                   // altura corrigida = medida a partir do zero do LG + diferença assinada
+    if(isFinite(fis) && fis > 0 && isFinite(hm)) lg = r.hCorr / fis * 100;   // nível de referência (%)
+  }
+  if(m === 3 && isFinite(pv) && spanOk) lt = (pv - LRV) / r.span * 100;      // LT atual (%) a partir da PV
+  r.lt = lt; r.lg = lg; r.pvIn = pv;
+  if(e.length) return r;
+
+  r.desvio = lt - lg;
+  if(m === 3){
+    r.nLRV = pv - r.span * lg / 100;
+    r.corr = r.nLRV - LRV;
+    r.nURV = r.nLRV + r.span;
+  } else {
+    r.corr = r.span * r.desvio / 100;
+    r.nLRV = LRV + r.corr;
+    r.nURV = URV + r.corr;
+  }
+  r.nSpan = r.nURV - r.nLRV;
+  r.pv = isFinite(pv) ? pv : LRV + r.span * lt / 100;        // PV que o transmissor está vendo agora
+  r.ltPrev = (r.pv - r.nLRV) / r.nSpan * 100;                // indicação com a faixa nova, na mesma pressão
+  r.mAat = 4 + 16 * lt / 100;
+  r.mAprev = 4 + 16 * r.ltPrev / 100;
+  r.spanOk = Math.abs(r.nSpan - r.span) <= 1e-9 * Math.max(1, Math.abs(r.span));
+  r.semDesvio = Math.abs(r.desvio) < 1e-9;
+  r.sent = r.semDesvio ? 0 : (r.corr > 0 ? 1 : -1);
+
+  if(lt < 0 || lt > 100) av.push(TF("A indicação do LT ({0}%) está fora de 0–100%. O cálculo segue normalmente; a corrente real depende dos limites de saída do transmissor.", [fmtP(lt)]));
+  if(lg < 0 || lg > 100) av.push(TF("O nível de referência ({0}%) está fora de 0–100%. Confira a referência.", [fmtP(lg)]));
+  r.ok = true;
+  return r;
+}
+
+/* --- textos de apoio --- */
+function cfNomeModo(m){
+  return T(["", "Por porcentagem do LG e LT", "Por medição física com trena", "Pela pressão diferencial atual (PV da Trex)", "Diagnóstico de desvio em dois pontos"][m]);
+}
+function cfDiagTxt(d){
+  return T(d === "zero" ? "Desvio constante nos pontos verificados. Existe indicação de possível deslocamento de zero. Verifique as condições da instalação antes de correr faixa."
+         : (d === "span" ? "Desvio variável. Possível erro de span, densidade, referência ou condição de instalação. Não compensar somente com deslocamento de faixa."
+         : "Indicações compatíveis nos pontos verificados."));
+}
+function cfChecados(){
+  var n = 0; Array.prototype.forEach.call(document.querySelectorAll("#cfChk input"), function(c){ if(c.checked) n++; });
+  return n;
+}
+function cfTotalChk(){ return document.querySelectorAll("#cfChk input").length; }
+function cfConferido(){ return cfChecados() === cfTotalChk(); }
+function cfRotuloEstado(m){
+  if(m === 4) return T("DIAGNÓSTICO DE APOIO — NÃO CONCLUSIVO");
+  return cfConferido() ? T("CHECKLIST CONCLUÍDO — CÁLCULO CONFERIDO") : T("SIMULAÇÃO — CORREÇÃO NÃO VALIDADA");
+}
+
+/* --- blocos de tela --- */
+function kv(k, v, u){ return '<div class="cf-kv"><span class="k">' + esc(T(k)) + '</span><span class="v mono">' + v + (u ? '<small>' + esc(u) + '</small>' : '') + '</span></div>'; }
+function dest(k, v, cls, sub){ return '<div class="d ' + (cls || "") + '"><div class="k">' + esc(T(k)) + '</div><div class="v mono">' + v + '</div>' + (sub ? '<div class="s">' + esc(sub) + '</div>' : '') + '</div>'; }
+
+function cfHtmlRes(r){
+  if(r.m === 4){
+    var cls = r.diag;
+    return '<div class="cf-diag ' + cls + '">' + esc(cfDiagTxt(r.diag)) + '<small>' + esc(T("Dois pontos não comprovam defeito: este resultado só orienta a investigação.")) + '</small></div>'
+      + '<div class="cf-cards" style="margin-top:10px">'
+      + '<div class="cf-card"><h4>' + esc(T("PRIMEIRO PONTO")) + '</h4>' + kv("LG", fmtP(r.l1), "%") + kv("LT", fmtP(r.t1), "%") + kv("Desvio 1", sgn(r.d1, 2, true), T("p.p.")) + '</div>'
+      + '<div class="cf-card"><h4>' + esc(T("SEGUNDO PONTO")) + '</h4>' + kv("LG", fmtP(r.l2), "%") + kv("LT", fmtP(r.t2), "%") + kv("Desvio 2", sgn(r.d2, 2, true), T("p.p.")) + '</div>'
+      + '</div>'
+      + '<div class="cf-dest">' + dest("DIFERENÇA DOS DESVIOS", fmtP(r.dif), r.dif <= r.tol + 1e-9 ? "ok" : "bad", T("pontos percentuais"))
+      + dest("TOLERÂNCIA", fmtP(r.tol), "", T("pontos percentuais"))
+      + dest("SEPARAÇÃO DOS PONTOS", fmtP(r.sep), "", T("pontos percentuais")) + '</div>';
+  }
+  var a = kv("LRV", fmtPr(r.LRV), CFU) + kv("URV", fmtPr(r.URV), CFU) + kv("Span", fmtPr(r.span), CFU)
+        + kv("Indicação atual", fmtP(r.lt) + " %") + kv("Corrente atual", fmtPr(r.mAat), "mA");
+  var b = kv("Novo LRV", fmtPr(r.nLRV), CFU) + kv("Novo URV", fmtPr(r.nURV), CFU) + kv("Novo span", fmtPr(r.nSpan), CFU)
+        + kv("Indicação prevista", fmtP(r.ltPrev) + " %") + kv("Corrente prevista", fmtPr(r.mAprev), "mA");
+  var seta = r.sent > 0 ? "▲ " : (r.sent < 0 ? "▼ " : "");
+  var sentTxt = r.semDesvio ? "LT igual ao LG: não existe desvio naquele ponto."
+    : (r.sent > 0 ? "LT indicando acima do LG: o valor absoluto da correção é somado ao LRV e ao URV."
+                  : "LT indicando abaixo do LG: o valor absoluto da correção é subtraído do LRV e do URV.");
+  return '<div class="cf-cards"><div class="cf-card"><h4>' + esc(T("FAIXA ATUAL")) + '</h4>' + a + '</div>'
+    + '<div class="cf-card novo"><h4>' + esc(T("FAIXA CALCULADA")) + '</h4>' + b + '</div></div>'
+    + '<div class="cf-dest">'
+    + dest("DESLOCAMENTO DA FAIXA", seta + sgn(r.corr, 2, false), r.sent > 0 ? "up" : (r.sent < 0 ? "down" : ""), CFU)
+    + dest("DESVIO (LT − LG)", sgn(r.desvio, 2, true), "", T("pontos percentuais"))
+    + dest("LT × LG", fmtP(r.lt) + "% × " + fmtP(r.lg) + "%", "", T("indicação × referência"))
+    + dest("SPAN", (r.spanOk ? "✓ " + esc(T("PRESERVADO")) : "✗ " + esc(T("ALTERADO"))), r.spanOk ? "ok" : "bad", fmtPr(r.nSpan) + " " + CFU)
+    + '</div><p class="cf-sent">' + esc(T(sentTxt)) + '</p>';
+}
+
+/* --- memória de cálculo: cada passo com as variáveis trocadas pelos valores informados --- */
+function cfPassos(r){
+  var P = [], n = 0, u = " " + CFU;
+  function passo(tit, linhas){ n++; P.push({t: TF("Passo {0} — {1}", [n, T(tit)]), l: linhas.join("\n")}); }
+  var V = {SPAN:T("SPAN"), DES:T("DESVIO"), COR:T("CORREÇÃO"), NLRV:T("NOVO LRV"), NURV:T("NOVO URV"), NSP:T("NOVO SPAN"), LTA:T("LT ATUAL")};
+  var pp = " " + T("pontos percentuais");
+  if(r.m === 4){
+    passo("Calcular o desvio do primeiro ponto.", [V.DES + " 1 = LT1 − LG1", V.DES + " 1 = " + fmtIn(r.t1) + " − " + par(r.l1), V.DES + " 1 = " + fmtN(r.d1, 2, true) + pp]);
+    passo("Calcular o desvio do segundo ponto.", [V.DES + " 2 = LT2 − LG2", V.DES + " 2 = " + fmtIn(r.t2) + " − " + par(r.l2), V.DES + " 2 = " + fmtN(r.d2, 2, true) + pp]);
+    passo("Calcular a diferença dos desvios.", [T("DIFERENÇA DOS DESVIOS") + " = |" + V.DES + " 2 − " + V.DES + " 1|", T("DIFERENÇA DOS DESVIOS") + " = |" + fmtN(r.d2, 2, true) + " − " + par(r.d1) + "|", T("DIFERENÇA DOS DESVIOS") + " = " + fmtP(r.dif) + pp]);
+    passo("Comparar com a tolerância informada.", [T("TOLERÂNCIA") + " = " + fmtP(r.tol) + pp,
+      "|" + V.DES + " 1| = " + fmtP(Math.abs(r.d1)) + "  ·  |" + V.DES + " 2| = " + fmtP(Math.abs(r.d2)),
+      T("DIFERENÇA DOS DESVIOS") + " " + (r.dif <= r.tol + 1e-9 ? "≤" : ">") + " " + T("TOLERÂNCIA")]);
+    return {P:P, fim:cfDiagTxt(r.diag), ok:true, cls:(r.diag === "compat" ? "ok" : (r.diag === "span" ? "bad" : "warn"))};
+  }
+  if(r.m === 2 || (r.m === 3 && CF.refUn === "mm")){
+    passo("Corrigir a altura medida pela diferença entre os zeros.", [
+      T("ALTURA CORRIGIDA") + " = " + T("ALTURA MEDIDA A PARTIR DO ZERO DO LG") + " + " + T("DIFERENÇA ASSINADA ENTRE OS ZEROS"),
+      T("ALTURA CORRIGIDA") + " = " + fmtIn(r.hMed) + " + " + par(r.difS),
+      T("ALTURA CORRIGIDA") + " = " + fmtP(r.hCorr) + " mm"]);
+    passo("Calcular o nível de referência.", [
+      T("NÍVEL DE REFERÊNCIA (%)") + " = " + T("ALTURA CORRIGIDA") + " / " + T("SPAN FÍSICO") + " × 100",
+      T("NÍVEL DE REFERÊNCIA (%)") + " = " + fmtP(r.hCorr) + " / " + fmtIn(r.fis) + " × 100",
+      T("NÍVEL DE REFERÊNCIA (%)") + " = " + fmtP(r.lg) + " %"]);
+  }
+  passo("Calcular o span.", [V.SPAN + " = URV − LRV", V.SPAN + " = " + fmtIn(r.URV) + " − " + par(r.LRV), V.SPAN + " = " + fmtPr(r.span) + u]);
+  if(r.m === 3){
+    passo("Calcular a indicação atual do LT.", [V.LTA + " (%) = (PV − LRV) / " + V.SPAN + " × 100", V.LTA + " (%) = (" + fmtIn(r.pvIn) + " − " + par(r.LRV) + ") / " + fmtPr(r.span) + " × 100", V.LTA + " (%) = " + fmtP(r.lt) + " %"]);
+    passo("Calcular o desvio.", [V.DES + " = LT − LG", V.DES + " = " + fmtP(r.lt) + " − " + par(r.lg), V.DES + " = " + fmtN(r.desvio, 2, true) + pp]);
+    passo("Calcular o novo LRV.", [V.NLRV + " = PV − (" + V.SPAN + " × LG / 100)", V.NLRV + " = " + fmtIn(r.pvIn) + " − (" + fmtPr(r.span) + " × " + par(r.lg) + " / 100)", V.NLRV + " = " + fmtPr(r.nLRV) + u]);
+    passo("Calcular o novo URV.", [V.NURV + " = " + V.NLRV + " + " + V.SPAN, V.NURV + " = " + fmtPr(r.nLRV) + " + " + par(r.span), V.NURV + " = " + fmtPr(r.nURV) + u]);
+    passo("Calcular a correção.", [V.COR + " = " + V.NLRV + " − LRV", V.COR + " = " + fmtPr(r.nLRV) + " − " + par(r.LRV), V.COR + " = " + fmtN(r.corr, 2, false) + u]);
+  } else {
+    passo("Calcular o desvio.", [V.DES + " = LT − LG", V.DES + " = " + fmtIn(r.lt) + " − " + par(r.m === 2 ? +r.lg.toFixed(9) : r.lg), V.DES + " = " + fmtN(r.desvio, 2, true) + pp]);
+    passo("Calcular a correção.", [V.COR + " = " + V.SPAN + " × " + V.DES + " / 100", V.COR + " = " + fmtPr(r.span) + " × " + par(+r.desvio.toFixed(9)) + " / 100", V.COR + " = " + fmtN(r.corr, 2, false) + u]);
+    passo("Calcular o novo LRV.", [V.NLRV + " = LRV + " + V.COR, V.NLRV + " = " + fmtIn(r.LRV) + " + " + par(+r.corr.toFixed(9)), V.NLRV + " = " + fmtPr(r.nLRV) + u]);
+    passo("Calcular o novo URV.", [V.NURV + " = URV + " + V.COR, V.NURV + " = " + fmtIn(r.URV) + " + " + par(+r.corr.toFixed(9)), V.NURV + " = " + fmtPr(r.nURV) + u]);
+  }
+  passo("Confirmar o span.", [V.NSP + " = " + V.NURV + " − " + V.NLRV, V.NSP + " = " + fmtPr(r.nURV) + " − " + par(+r.nLRV.toFixed(9)), V.NSP + " = " + fmtPr(r.nSpan) + u]);
+  passo("Calcular a indicação prevista e a corrente.", [
+    T("PV DA TREX") + " = " + fmtPr(r.pv) + u + (r.m === 3 ? "" : "  (LRV + " + V.SPAN + " × LT / 100)"),
+    T("INDICAÇÃO PREVISTA") + " (%) = (PV − " + V.NLRV + ") / " + V.NSP + " × 100 = " + fmtP(r.ltPrev) + " %",
+    T("CORRENTE ANTERIOR") + " = 4 + 16 × " + fmtP(r.lt) + " / 100 = " + fmtPr(r.mAat) + " mA",
+    T("CORRENTE PREVISTA") + " = 4 + 16 × " + fmtP(r.ltPrev) + " / 100 = " + fmtPr(r.mAprev) + " mA"]);
+  return {P:P, fim:T(r.spanOk ? "RESULTADO: SPAN PRESERVADO." : "RESULTADO: SPAN ALTERADO. Verifique o cálculo."), ok:r.spanOk};
+}
+function cfHtmlMem(r){
+  var M = cfPassos(r);
+  return M.P.map(function(p){ return '<div class="passo"><b>' + esc(p.t) + '</b><pre>' + esc(p.l) + '</pre></div>'; }).join("")
+    + '<div class="cf-fim ' + (M.cls || (M.ok ? "ok" : "bad")) + '">' + esc(M.fim) + '</div>';
+}
+
+/* --- tabela de calibração: 0, 25, 50, 75 e 100% --- */
+function cfTabela(r){
+  var fis = (r.fis > 0) ? r.fis : NaN, linhas = "";
+  [0, 25, 50, 75, 100].forEach(function(p){
+    linhas += "<tr><td>" + p + " %</td><td>" + (isFinite(fis) ? fmtP(fis * p / 100) : "—") + "</td>"
+      + "<td>" + fmtPr(r.LRV + r.span * p / 100) + "</td><td class='n'>" + fmtPr(r.nLRV + r.nSpan * p / 100) + "</td><td class='m'>" + fmtPr(4 + 16 * p / 100) + "</td></tr>";
+  });
+  return '<div class="cf-tabw"><table class="cf-tab"><thead><tr><th>' + esc(T("Porcentagem")) + '</th><th>' + esc(T("Altura (mm)")) + '</th><th>' + esc(T("Pressão anterior")) + '</th><th>' + esc(T("Pressão calculada")) + '</th><th>' + esc(T("Corrente (mA)")) + '</th></tr></thead><tbody>' + linhas + '</tbody></table></div>'
+    + '<div class="cf-hint">' + esc(T("Pressões em mmH₂O. A altura é contada a partir do zero do LT e só aparece quando a altura física do span foi informada.")) + '</div>';
+}
+
+/* --- escalas de pressão em paralelo: faixa atual × faixa calculada, mesma referência --- */
+function cfNice(lo, hi, n){
+  var rng = hi - lo, step = Math.pow(10, Math.floor(Math.log10(rng / n))), er = rng / n / step;
+  if(er >= 7.5) step *= 10; else if(er >= 3.5) step *= 5; else if(er >= 1.5) step *= 2;
+  var t = [];
+  for(var v = Math.ceil(lo / step - 1e-9) * step; v <= hi + step * 1e-9; v += step) t.push(Math.round(v / step) * step);
+  return {t:t, dec: step >= 1 ? 0 : Math.min(6, Math.ceil(-Math.log10(step) - 1e-9))};
+}
+function cfSvgFaixas(r){
+  var W = 380, H = 430, y0 = 52, y1 = 372;
+  var lo = Math.min(r.LRV, r.nLRV), hi = Math.max(r.URV, r.nURV), pad = (hi - lo) * 0.1;
+  lo -= pad; hi += pad;
+  function Y(p){ return y0 + (hi - p) / (hi - lo) * (y1 - y0); }
+  var x1 = 100, x2 = 224, bw = 52, s = [];
+  s.push('<defs><marker id="cfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#ffbd36"/></marker></defs>');
+  var tk = cfNice(lo, hi, 6);
+  tk.t.forEach(function(v){
+    var y = Y(v);
+    s.push('<line x1="52" y1="' + y + '" x2="' + (W - 8) + '" y2="' + y + '" stroke="#23384b" stroke-width="1"/>');
+    s.push('<text x="46" y="' + (y + 3.5) + '" text-anchor="end" fill="#7f97a8" font-size="10.5" font-family="ui-monospace,Menlo,monospace">' + fmtN(v, tk.dec, false) + '</text>');
+  });
+  s.push('<text x="4" y="22" fill="#7f97a8" font-size="11" font-family="ui-monospace,Menlo,monospace">' + esc(CFU) + '</text>');
+  function barra(x, a, b, cor, tit, ltxt, utxt){
+    s.push('<rect x="' + x + '" y="' + Y(b) + '" width="' + bw + '" height="' + (Y(a) - Y(b)) + '" rx="5" fill="' + cor + '" fill-opacity=".22" stroke="' + cor + '" stroke-width="2"/>');
+    [25, 50, 75].forEach(function(p){
+      var yy = Y(a + (b - a) * p / 100);
+      s.push('<line x1="' + x + '" y1="' + yy + '" x2="' + (x + bw) + '" y2="' + yy + '" stroke="' + cor + '" stroke-opacity=".55"/>');
+      s.push('<text x="' + (x + 5) + '" y="' + (yy - 3) + '" fill="' + cor + '" fill-opacity=".85" font-size="9" font-family="ui-monospace,Menlo,monospace">' + p + '%</text>');
+    });
+    s.push('<text x="' + (x + bw / 2) + '" y="' + (Y(b) - 7) + '" text-anchor="middle" fill="#e9f6ff" font-size="11" font-weight="700" font-family="ui-monospace,Menlo,monospace">URV ' + fmtPr(utxt) + '</text>');
+    s.push('<text x="' + (x + bw / 2) + '" y="' + (Y(a) + 16) + '" text-anchor="middle" fill="#e9f6ff" font-size="11" font-weight="700" font-family="ui-monospace,Menlo,monospace">LRV ' + fmtPr(ltxt) + '</text>');
+    s.push('<text x="' + (x + bw / 2) + '" y="' + (H - 12) + '" text-anchor="middle" fill="' + cor + '" font-size="11" font-weight="700" font-family="Inter,sans-serif">' + esc(tit) + '</text>');
+  }
+  barra(x1, r.LRV, r.URV, "#27a8ff", T("FAIXA ATUAL"), r.LRV, r.URV);
+  barra(x2, r.nLRV, r.nURV, "#72d348", T("FAIXA CALCULADA"), r.nLRV, r.nURV);
+  // deslocamento dos dois limites
+  if(!r.semDesvio){
+    [[r.URV, r.nURV], [r.LRV, r.nLRV]].forEach(function(q){
+      s.push('<line x1="' + (x1 + bw + 3) + '" y1="' + Y(q[0]) + '" x2="' + (x2 - 4) + '" y2="' + Y(q[1]) + '" stroke="#ffbd36" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#cfa)"/>');
+    });
+    var ym = (Y(r.URV) + Y(r.nURV) + Y(r.LRV) + Y(r.nLRV)) / 4;
+    s.push('<text x="' + ((x1 + bw + x2) / 2) + '" y="' + (ym - 4) + '" text-anchor="middle" fill="#ffbd36" font-size="12" font-weight="700" font-family="ui-monospace,Menlo,monospace">' + (r.sent > 0 ? "▲ " : "▼ ") + sgn(r.corr, 2, false) + '</text>');
+  }
+  // mesma pressão (PV) nas duas escalas
+  var yp = Y(r.pv);
+  s.push('<line x1="52" y1="' + yp + '" x2="' + (W - 8) + '" y2="' + yp + '" stroke="#62d5ff" stroke-width="1.5" stroke-dasharray="2 4"/>');
+  s.push('<text x="' + (W - 10) + '" y="' + (yp - 4) + '" text-anchor="end" fill="#62d5ff" font-size="11" font-weight="700" font-family="ui-monospace,Menlo,monospace">PV ' + fmtPr(r.pv) + '</text>');
+  return '<svg class="cf-svgbox" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T("Faixa atual e faixa calculada na mesma escala de pressão")) + '">' + s.join("") + '</svg>';
+}
+
+/* --- vaso com a régua do LG ao lado (modalidade com trena) --- */
+function cfSvgVaso(r){
+  var fis = r.fis, hm = r.hMed;
+  if(!(fis > 0) || !isFinite(hm)) return "";
+  var dS = isFinite(r.difS) ? r.difS : 0, nivel = hm + dS;
+  var lt = r.lt, ltAbs = isFinite(lt) ? lt * fis / 100 : NaN;
+  var vals = [0, fis, dS, nivel]; if(isFinite(ltAbs)) vals.push(ltAbs);
+  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.07;
+  lo -= pad; hi += pad;
+  var W = 400, H = 440, y0 = 40, y1 = 404;
+  function Y(v){ return y0 + (hi - v) / (hi - lo) * (y1 - y0); }
+  var xa = 84, xb = 170, xlt = 76, xlg = 182, s = [], F = 'font-family="ui-monospace,Menlo,monospace"';
+  s.push('<defs><linearGradient id="cfwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38b9ff" stop-opacity=".95"/><stop offset="1" stop-color="#075f94" stop-opacity=".95"/></linearGradient>'
+    + '<marker id="cfd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#c4d6e2"/></marker>'
+    + '<marker id="cfd2" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,1 L1,5 L10,9 z" fill="#c4d6e2"/></marker></defs>');
+  // vaso e produto
+  s.push('<rect x="' + xa + '" y="' + Y(hi) + '" width="' + (xb - xa) + '" height="' + (y1 - Y(hi)) + '" rx="6" fill="#0b1c2a" stroke="#6f8796" stroke-width="2.5"/>');
+  var yn = Y(nivel);
+  s.push('<rect x="' + (xa + 2) + '" y="' + yn + '" width="' + (xb - xa - 4) + '" height="' + Math.max(0, y1 - yn - 1) + '" fill="url(#cfwat)"/>');
+  // régua do LT (0 a 100%), à esquerda
+  s.push('<text x="' + xlt + '" y="24" text-anchor="middle" fill="#62d5ff" font-size="12" font-weight="700" ' + F + '>LT</text>');
+  s.push('<line x1="' + xlt + '" y1="' + Y(fis) + '" x2="' + xlt + '" y2="' + Y(0) + '" stroke="#62d5ff" stroke-width="2"/>');
+  [0, 25, 50, 75, 100].forEach(function(p){
+    var yy = Y(fis * p / 100);
+    s.push('<line x1="' + (xlt - 6) + '" y1="' + yy + '" x2="' + xlt + '" y2="' + yy + '" stroke="#62d5ff" stroke-width="1.5"/>');
+    s.push('<text x="' + (xlt - 9) + '" y="' + (yy + 4) + '" text-anchor="end" fill="#62d5ff" font-size="11" ' + F + '>' + p + '%</text>');
+  });
+  s.push('<line x1="' + xlt + '" y1="' + Y(fis) + '" x2="' + xlg + '" y2="' + Y(fis) + '" stroke="#62d5ff" stroke-width="1" stroke-dasharray="4 4" opacity=".8"/>');
+  s.push('<line x1="' + xlt + '" y1="' + Y(0) + '" x2="' + xlg + '" y2="' + Y(0) + '" stroke="#ff685f" stroke-width="1" stroke-dasharray="4 4" opacity=".9"/>');
+  // régua do LG (mm), à direita, com o zero dela
+  var yz = Y(dS), tk = cfNice(0, hi - dS, 6);
+  s.push('<text x="' + (xlg + 4) + '" y="24" fill="#ffbd36" font-size="12" font-weight="700" ' + F + '>LG (mm)</text>');
+  s.push('<line x1="' + xlg + '" y1="' + yz + '" x2="' + xlg + '" y2="' + Y(hi) + '" stroke="#ffbd36" stroke-width="2"/>');
+  tk.t.forEach(function(v){
+    var yy = Y(dS + v);
+    s.push('<line x1="' + xlg + '" y1="' + yy + '" x2="' + (xlg + 6) + '" y2="' + yy + '" stroke="#ffbd36" stroke-width="1.5"/>');
+    s.push('<text x="' + (xlg + 10) + '" y="' + (yy + 4) + '" fill="#ffbd36" font-size="11" ' + F + '>' + fmtN(v, tk.dec, false) + '</text>');
+  });
+  s.push('<line x1="' + xlt + '" y1="' + yz + '" x2="' + 322 + '" y2="' + yz + '" stroke="#ffbd36" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>');
+  // diferença entre os zeros
+  if(dS !== 0){
+    var xd = 248;
+    s.push('<line x1="' + xd + '" y1="' + Y(0) + '" x2="' + xd + '" y2="' + yz + '" stroke="#c4d6e2" stroke-width="1.4" marker-start="url(#cfd2)" marker-end="url(#cfd1)"/>');
+    s.push('<text x="' + (xd + 7) + '" y="' + ((Y(0) + yz) / 2 + 4) + '" fill="#c4d6e2" font-size="11" ' + F + '>Δ ' + sgn(dS, 2, true) + ' mm</text>');
+  }
+  // altura medida (do zero do LG até o produto)
+  var xh = 318;
+  s.push('<line x1="' + xlg + '" y1="' + yn + '" x2="' + (xh + 4) + '" y2="' + yn + '" stroke="#72d348" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>');
+  s.push('<line x1="' + xh + '" y1="' + yz + '" x2="' + xh + '" y2="' + yn + '" stroke="#72d348" stroke-width="1.4" marker-start="url(#cfd2)" marker-end="url(#cfd1)"/>');
+  s.push('<text x="' + (xh - 5) + '" y="' + ((yz + yn) / 2 + 4) + '" text-anchor="end" fill="#72d348" font-size="11" ' + F + '>h ' + fmtP(hm) + ' mm</text>');
+  // nível de referência e indicação do LT, rótulos para lados opostos
+  var ltAcima = isFinite(ltAbs) && ltAbs >= nivel;
+  s.push('<line x1="' + xa + '" y1="' + yn + '" x2="' + xb + '" y2="' + yn + '" stroke="#72d348" stroke-width="2.5"/>');
+  s.push('<text x="' + ((xa + xb) / 2) + '" y="' + (yn + (ltAcima ? 15 : -6)) + '" text-anchor="middle" fill="#e9f6ff" font-size="11" font-weight="700" ' + F + '>REF ' + (isFinite(r.lg) ? fmtP(r.lg) : fmtP(nivel / fis * 100)) + '%</text>');
+  if(isFinite(ltAbs)){
+    var yl = Y(ltAbs);
+    s.push('<line x1="' + xa + '" y1="' + yl + '" x2="' + xb + '" y2="' + yl + '" stroke="#ff685f" stroke-width="2.5" stroke-dasharray="6 4"/>');
+    s.push('<text x="' + ((xa + xb) / 2) + '" y="' + (yl + (ltAcima ? -6 : 15)) + '" text-anchor="middle" fill="#ffb4ab" font-size="11" font-weight="700" ' + F + '>LT ' + fmtP(lt) + '%</text>');
+  }
+  return '<svg class="cf-svgbox" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T("Vaso com a régua do LG e as referências do LT")) + '">' + s.join("") + '</svg>';
+}
+function cfHtmlVaso(r){
+  var svg = cfSvgVaso(r);
+  if(!svg) return '<div class="cf-hint">' + esc(T("Informe a altura física do span e a altura medida para ver o desenho.")) + '</div>';
+  var d = (CF.zero === "alin") ? 0 : r.difS;
+  return svg + '<div class="cf-dest">'
+    + dest("ALTURA CORRIGIDA", isFinite(r.hCorr) ? fmtP(r.hCorr) : "—", "", "mm")
+    + dest("NÍVEL DE REFERÊNCIA", isFinite(r.lg) ? fmtP(r.lg) + " %" : "—", "ok", T("do 0% ao 100% do LT"))
+    + dest("DIFERENÇA ENTRE OS ZEROS", sgn(d, 2, true), "", T("mm · LG acima = positivo"))
+    + '</div>';
+}
+
+/* --- linhas de dados para copiar e para o relatório --- */
+function cfLinhas(r){
+  var en = [], rs = [], u = " " + CFU;
+  if(r.m === 4){
+    en.push([T("Ponto 1 · LG (%)"), fmtP(r.l1) + " %"], [T("Ponto 1 · LT (%)"), fmtP(r.t1) + " %"], [T("Ponto 2 · LG (%)"), fmtP(r.l2) + " %"], [T("Ponto 2 · LT (%)"), fmtP(r.t2) + " %"],
+            [T("Tolerância admissível (pontos percentuais)"), fmtP(r.tol)]);
+    rs.push([T("Desvio 1"), sgn(r.d1, 2, true) + " " + T("p.p.")], [T("Desvio 2"), sgn(r.d2, 2, true) + " " + T("p.p.")], [T("DIFERENÇA DOS DESVIOS"), fmtP(r.dif) + " " + T("p.p.")], [T("Diagnóstico"), cfDiagTxt(r.diag)]);
+    return {en:en, rs:rs};
+  }
+  en.push([T("LRV atual"), fmtPr(r.LRV) + u], [T("URV atual"), fmtPr(r.URV) + u], [T("Span atual"), fmtPr(r.span) + u]);
+  if(r.m === 3) en.push([T("PV atual (mmH₂O)"), fmtPr(r.pvIn) + u]);
+  if(r.m === 1 || r.m === 2) en.push([T("Indicação atual do LT (%)"), fmtP(r.lt) + " %"]);
+  if(r.m === 2 || (r.m === 3 && CF.refUn === "mm")){
+    en.push([T("Altura física correspondente ao span do LT (mm)"), fmtP(r.fis) + " mm"], [T("Altura do produto medida com a trena (mm)"), fmtP(r.hMed) + " mm"],
+            [T("Diferença entre os zeros (LG acima = positivo)"), sgn(r.difS, 2, true) + " mm"], [T("ALTURA CORRIGIDA"), fmtP(r.hCorr) + " mm"]);
+  }
+  en.push([T("Indicação de referência do LG (%)"), fmtP(r.lg) + " %"]);
+  rs.push([T("LRV anterior → calculado"), fmtPr(r.LRV) + " → " + fmtPr(r.nLRV) + u], [T("URV anterior → calculado"), fmtPr(r.URV) + " → " + fmtPr(r.nURV) + u],
+          [T("Span anterior → calculado"), fmtPr(r.span) + " → " + fmtPr(r.nSpan) + u + (r.spanOk ? " (" + T("preservado") + ")" : " (" + T("ALTERADO") + ")")],
+          [T("Desvio encontrado"), sgn(r.desvio, 2, true) + " " + T("pontos percentuais")], [T("Valor da correção"), sgn(r.corr, 2, false) + u],
+          [T("Indicação atual → prevista"), fmtP(r.lt) + " % → " + fmtP(r.ltPrev) + " %"], [T("Corrente anterior → prevista"), fmtPr(r.mAat) + " → " + fmtPr(r.mAprev) + " mA"]);
+  return {en:en, rs:rs};
+}
+function cfTextoCopia(r){
+  var L = cfLinhas(r), t = [T("CORRER FAIXA – LT"), ""];
+  var tag = $("cfTag").value.trim(), nome = $("cfNome").value.trim();
+  if(tag) t.push(T("TAG") + ": " + tag);
+  if(nome) t.push(T("Instrumentista") + ": " + nome);
+  t.push(T("Modalidade") + ": " + cfNomeModo(r.m), "");
+  L.en.forEach(function(x){ t.push(x[0] + ": " + x[1]); });
+  t.push("");
+  L.rs.forEach(function(x){ t.push(x[0] + ": " + x[1]); });
+  t.push("", cfRotuloEstado(r.m));
+  return t.join("\n");
+}
+
+/* --- relatório (impressão ou PDF) --- */
+function cfHtmlRel(r){
+  var L = cfLinhas(r), M = cfPassos(r), conf = cfConferido() && r.m !== 4;
+  function tab(rows){ return "<table>" + rows.map(function(x){ return "<tr><td style='width:46%'>" + esc(x[0]) + "</td><td>" + esc(x[1]) + "</td></tr>"; }).join("") + "</table>"; }
+  var tag = $("cfTag").value.trim(), nome = $("cfNome").value.trim(), obs = $("cfObs").value.trim();
+  var meta = [[T("TAG do instrumento"), tag || "—"], [T("Data e horário"), new Date().toLocaleString(CFLOC[LANG])],
+              [T("Nome do instrumentista"), nome || "—"], [T("Modalidade de cálculo"), cfNomeModo(r.m)]];
+  var h = '<h1>' + esc(T("RELATÓRIO · CORRER FAIXA – LT")) + '</h1><div class="sub">' + esc(T("Correção de deslocamento da faixa de medição com preservação do span.")) + '</div>'
+    + '<div class="badge ' + (conf ? "ok" : "sim") + '">' + esc(cfRotuloEstado(r.m)) + '</div>'
+    + '<h2>' + esc(T("Identificação")) + '</h2>' + tab(meta)
+    + '<h2>' + esc(T("Dados de entrada")) + '</h2>' + tab(L.en)
+    + '<h2>' + esc(T("Resultado")) + '</h2>' + tab(L.rs);
+  h += '<h2>' + esc(T("MEMÓRIA DE CÁLCULO")) + '</h2>' + M.P.map(function(p){ return '<div class="ps"><b>' + esc(p.t) + '</b><pre>' + esc(p.l) + '</pre></div>'; }).join("") + '<pre><b>' + esc(M.fim) + '</b></pre>';
+  if(r.m !== 4){
+    var fis = (r.fis > 0) ? r.fis : NaN, rows = "";
+    [0, 25, 50, 75, 100].forEach(function(p){
+      rows += "<tr><td>" + p + " %</td><td class='r'>" + (isFinite(fis) ? fmtP(fis * p / 100) : "—") + "</td><td class='r'>" + fmtPr(r.LRV + r.span * p / 100) + "</td><td class='r'>" + fmtPr(r.nLRV + r.nSpan * p / 100) + "</td><td class='r'>" + fmtPr(4 + 16 * p / 100) + "</td></tr>";
+    });
+    h += '<h2>' + esc(T("Tabela de calibração")) + '</h2><table><tr><th>' + esc(T("Porcentagem")) + '</th><th class="r">' + esc(T("Altura (mm)")) + '</th><th class="r">' + esc(T("Pressão anterior")) + '</th><th class="r">' + esc(T("Pressão calculada")) + '</th><th class="r">' + esc(T("Corrente (mA)")) + '</th></tr>' + rows + '</table>';
+  }
+  h += '<h2>' + esc(T("VERIFICAÇÕES DE SEGURANÇA")) + '</h2>';
+  Array.prototype.forEach.call(document.querySelectorAll("#cfChk .cf-chk"), function(l){
+    h += '<div class="chk">' + (l.querySelector("input").checked ? "☑" : "☐") + " " + esc(l.querySelector("span").textContent) + '</div>';
+  });
+  h += '<h2>' + esc(T("OBSERVAÇÕES")) + '</h2><div class="obs">' + esc(obs) + '</div>'
+    + '<div class="aviso"><b>' + esc(T("Correr faixa corrige um deslocamento constante da indicação. Uma única leitura permite calcular uma correção teórica, mas não comprova a causa do desvio. Investigue possíveis falhas de instalação, selagem, densidade, processo e calibração antes de alterar o transmissor.")) + '</b><br>'
+    + esc(T("A conclusão do checklist não substitui a autorização da unidade nem a validação técnica do instrumento. Este aplicativo não se comunica com o transmissor nem grava parâmetros nele.")) + '</div>'
+    + '<div class="rod">' + esc(T("Relatório gerado pelo aplicativo Régua de Nível, ferramenta Correr faixa – LT.")) + '</div>';
+  return h;
+}
+
+/* --- tela --- */
+var CF_ABERTO = null;                                  // quem tinha o foco antes de abrir um diálogo
+function rolaPara(el){
+  if(!el) return;
+  function vai(){ el.scrollIntoView({behavior:"auto", block:"start"}); }
+  vai(); requestAnimationFrame(vai); setTimeout(vai, 150);
+}
+function cfVis(){
+  var m = CF.m, mm = CF.refUn === "mm";
+  Array.prototype.forEach.call(document.querySelectorAll("#cf [data-m]"), function(el){
+    if(!el.dataset.m || el.tagName === "BUTTON") return;
+    var ok = el.dataset.m.indexOf(String(m)) >= 0, c = el.dataset.c;
+    if(ok && c === "refpct") ok = (m === 1) || (m === 3 && !mm);
+    if(ok && c === "fis") ok = (m === 2) || (m === 3 && mm);
+    if(ok && c === "dif") ok = CF.zero !== "alin" && ((m === 2) || (m === 3 && mm));
+    el.hidden = !ok;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#cfModes button"), function(b){
+    var on = (+b.dataset.m === m); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  function marca(sel, attr, val){
+    Array.prototype.forEach.call(document.querySelectorAll(sel + " button"), function(b){
+      var on = (b.dataset[attr] === val); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  marca("#cfSaida", "s", CF.saida); marca("#cfRefUn", "u", CF.refUn); marca("#cfZero", "z", CF.zero);
+  $("cfCalcTxt").textContent = T(m === 4 ? "DIAGNOSTICAR DESVIO" : "CALCULAR CORREÇÃO");
+  $("cfCmp").hidden = (m === 4);
+}
+function cfRender(){
+  cfVis();
+  var r = cfCalcula(); CFR = r;
+  Array.prototype.forEach.call(document.querySelectorAll("#cf .cf-box input.bad"), function(i){ i.classList.remove("bad"); });
+  if(CF.tentou) r.ruins.forEach(function(id){ var el = $("cf" + id); if(el) el.classList.add("bad"); });
+  $("cfSpan").value = (CF.m !== 4 && isFinite(r.span)) ? fmtPr(r.span) : "";
+
+  var st = $("cfStatus"), aviso = "";
+  if(r.avisos.length) aviso = '<div class="alerta aviso">' + r.avisos.map(function(x){ return "<div>" + esc(x) + "</div>"; }).join("") + "</div>";
+  if(!r.ok){
+    st.innerHTML = CF.tentou
+      ? '<div class="alerta">' + r.erros.map(function(x){ return "<div>" + esc(x) + "</div>"; }).join("") + "</div>"
+      : '<div class="cf-st neutro">' + esc(T("Preencha os dados do transmissor para calcular.")) + "</div>";
+  } else {
+    var conf = cfConferido() && r.m !== 4;
+    st.innerHTML = '<div class="cf-st ' + (conf ? "ok" : "sim") + '">' + esc(cfRotuloEstado(r.m)) + '<small>'
+      + esc(T(r.m === 4 ? "O diagnóstico com dois pontos orienta a investigação e não substitui a verificação da instalação."
+              : (conf ? "A conclusão do checklist não substitui a autorização da unidade nem a validação técnica do instrumento."
+                      : "Conclua as verificações de segurança abaixo antes de tratar este resultado como conferido."))) + '</small></div>' + aviso;
+  }
+  $("cfPanRes").hidden = !r.ok;
+  $("cfResTit").textContent = T(r.m === 4 ? "DIAGNÓSTICO" : "RESULTADO");
+  $("cfRes").innerHTML = r.ok ? cfHtmlRes(r) : "";
+
+  var fisico = (r.m === 2) || (r.m === 3 && CF.refUn === "mm");
+  $("cfPanVaso").hidden = !fisico;
+  $("cfVaso").innerHTML = fisico ? cfHtmlVaso(r) : "";
+
+  var cmp = r.ok && r.m !== 4 && CF.cmpAberta;
+  $("cfPanCmp").hidden = !cmp;
+  $("cfGraf").innerHTML = cmp ? cfSvgFaixas(r) : "";
+  $("cfTab").innerHTML = cmp ? cfTabela(r) : "";
+
+  var mem = r.ok && CF.memAberta;
+  $("cfPanMem").hidden = !mem;
+  $("cfMemoria").innerHTML = mem ? cfHtmlMem(r) : "";
+  if(!$("cfRel").hidden) cfAbreRel(true);
+}
+
+/* --- diálogos --- */
+function cfAbreDlg(id, focoId){
+  CF_ABERTO = document.activeElement; $(id).hidden = false; document.body.style.overflow = "hidden";
+  if(id === "cfRel") document.body.classList.add("rel-on");
+  var f = $(focoId); if(f) f.focus();
+}
+function cfFechaDlg(id){
+  $(id).hidden = true; document.body.style.overflow = "";
+  if(id === "cfRel") document.body.classList.remove("rel-on");
+  if(CF_ABERTO && CF_ABERTO.focus) CF_ABERTO.focus();
+  CF_ABERTO = null;
+}
+function cfAbreRel(soAtualiza){
+  var r = CFR;
+  if(!r || !r.ok) return;
+  $("cfRelT").textContent = T("RELATÓRIO");
+  $("cfRelDoc").innerHTML = cfHtmlRel(r);
+  if(!soAtualiza) cfAbreDlg("cfRel", "cfRelPrint");
+}
+function cfImprime(){
+  var t0 = document.title, d = new Date(), p2 = function(n){ return (n < 10 ? "0" : "") + n; };
+  var tag = $("cfTag").value.trim().replace(/[^\w\-]+/g, "_") || "sem-tag";
+  document.title = "CorrerFaixa_" + tag + "_" + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes());
+  function volta(){ document.title = t0; window.removeEventListener("afterprint", volta); }
+  window.addEventListener("afterprint", volta);
+  window.print();
+}
+function cfCopia(){
+  var r = CFR; if(!r || !r.ok) return;
+  var txt = cfTextoCopia(r);
+  function fallback(){
+    var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); toast(T(ok ? "Resultados copiados" : "Não foi possível copiar neste aparelho"));
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast(T("Resultados copiados")); }, fallback);
+  } else fallback();
+}
+function cfLimpa(){
+  if(!confirm(T("Limpar todos os campos desta ferramenta?"))) return;
+  Array.prototype.forEach.call(document.querySelectorAll("#cf input[type=text], #cf textarea"), function(i){ if(!i.readOnly) i.value = ""; });
+  Array.prototype.forEach.call(document.querySelectorAll("#cfChk input"), function(c){ c.checked = false; });
+  CF.tentou = false; CF.memAberta = false; CF.cmpAberta = true; CF.saida = "lin"; CF.refUn = "pct"; CF.zero = "alin";
+  cfRender(); toast(T("Campos limpos"));
+}
+function setVista(v){
+  var cf = (v === "cf");
+  document.body.classList.toggle("vcf", cf);
+  $("cf").hidden = !cf;
+  Array.prototype.forEach.call(document.querySelectorAll("#vistas button"), function(b){
+    var on = (b.dataset.v === v); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  if(simTimer && cf) simAlterna();
+  window.scrollTo(0, 0);
+  if(cf) cfRender();
+}
+function cfIniciar(){
+  Array.prototype.forEach.call(document.querySelectorAll("#vistas button"), function(b){ b.addEventListener("click", function(){ setVista(b.dataset.v); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("#cfModes button"), function(b){
+    b.addEventListener("click", function(){ CF.m = +b.dataset.m; cfRender(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#cfSaida button"), function(b){ b.addEventListener("click", function(){ CF.saida = b.dataset.s; cfRender(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("#cfRefUn button"), function(b){ b.addEventListener("click", function(){ CF.refUn = b.dataset.u; cfRender(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("#cfZero button"), function(b){ b.addEventListener("click", function(){ CF.zero = b.dataset.z; cfRender(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("#cf input[type=text]"), function(i){ i.addEventListener("input", cfRender); });
+  Array.prototype.forEach.call(document.querySelectorAll("#cf .cfpm"), function(b){
+    b.addEventListener("click", function(){
+      var el = $(b.dataset.t), t = String(el.value).trim().replace(/−/g, "-");
+      el.value = t.charAt(0) === "-" ? t.slice(1) : "-" + t;
+      cfRender();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#cfChk input"), function(c){ c.addEventListener("change", cfRender); });
+  Array.prototype.forEach.call(document.querySelectorAll("#cf [data-fecha]"), function(b){
+    b.addEventListener("click", function(){
+      if(b.dataset.fecha === "cfPanMem") CF.memAberta = false; else CF.cmpAberta = false;
+      cfRender();
+    });
+  });
+  $("cfCalc").addEventListener("click", function(){
+    CF.tentou = true; cfRender();
+    rolaPara(CFR.ok ? $("cfPanRes") : $("cfStatus"));
+  });
+  $("cfMem").addEventListener("click", function(){
+    CF.tentou = true;
+    var r = cfCalcula();
+    if(r.ok) CF.memAberta = !CF.memAberta;
+    cfRender();
+    rolaPara(r.ok ? (CF.memAberta ? $("cfPanMem") : $("cfPanRes")) : $("cfStatus"));
+  });
+  $("cfCmp").addEventListener("click", function(){
+    CF.tentou = true; CF.cmpAberta = true; cfRender();
+    rolaPara(CFR.ok ? $("cfPanCmp") : $("cfStatus"));
+  });
+  $("cfCopia").addEventListener("click", function(){ CF.tentou = true; cfRender(); if(CFR.ok) cfCopia(); else rolaPara($("cfStatus")); });
+  $("cfPdf").addEventListener("click", function(){ CF.tentou = true; cfRender(); if(CFR.ok) cfAbreRel(); else rolaPara($("cfStatus")); });
+  $("cfLimpa").addEventListener("click", cfLimpa);
+  $("cfAjudaBtn").addEventListener("click", function(){ cfAbreDlg("cfHelp", "cfHelpX"); });
+  $("cfHelpX").addEventListener("click", function(){ cfFechaDlg("cfHelp"); });
+  $("cfRelX").addEventListener("click", function(){ cfFechaDlg("cfRel"); });
+  $("cfRelPrint").addEventListener("click", cfImprime);
+  ["cfHelp", "cfRel"].forEach(function(id){
+    $(id).addEventListener("click", function(ev){ if(ev.target === $(id)) cfFechaDlg(id); });
+  });
+  document.addEventListener("keydown", function(ev){
+    if(ev.key !== "Escape") return;
+    if(!$("cfRel").hidden) cfFechaDlg("cfRel"); else if(!$("cfHelp").hidden) cfFechaDlg("cfHelp");
+  });
+  if(location.hash === "#correr-faixa") setVista("cf");
+}
+
 /* ---------------- troca de idioma ---------------- */
 /* Guarda os textos fixos do HTML (em português) para poder traduzir e voltar. */
 var EST = [], ATR = [];
@@ -1379,13 +2688,13 @@ var EST = [], ATR = [];
   while((n = w.nextNode())){
     var p = n.parentNode;
     if(p.nodeName === "SCRIPT" || p.nodeName === "STYLE") continue;
-    if(p.closest("#svg,#arrs,#saved,#toast")) continue;       // estes são montados pelo código, já com T()
+    if(p.closest("#svg,#arrs,#saved,#toast,.cf-dyn")) continue;       // estes são montados pelo código, já com T()
     var m = n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);
     if(m[2]) EST.push({n:n, a:m[1], pt:m[2], z:m[3]});
   }
   ["aria-label","placeholder","title"].forEach(function(at){
     Array.prototype.forEach.call(document.querySelectorAll("[" + at + "]"), function(el){
-      if(el.closest("#arrs,#saved")) return;
+      if(el.closest("#arrs,#saved,.cf-dyn")) return;
       ATR.push({el:el, at:at, pt:el.getAttribute(at)});
     });
   });
@@ -1415,6 +2724,7 @@ function setLang(l){
   $("btnSim").textContent = simTimer ? T("⏸ Parar") : T("▶ Simular");
   pintaSalvos();
   render();
+  cfRender();
 }
 Array.prototype.forEach.call(document.querySelectorAll("#langSw button"), function(b){
   b.addEventListener("click", function(){ setLang(b.dataset.l); });
@@ -1423,6 +2733,7 @@ if(LANG !== "pt") setLang(LANG);
 
 pintaSalvos();
 aplicaArranjo();
+cfIniciar();
 
 if("serviceWorker" in navigator){
   window.addEventListener("load", function(){
